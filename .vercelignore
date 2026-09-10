@@ -1,0 +1,32 @@
+# Bases SQLite et données sensibles
+database/*.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+*.db
+*.sqlite
+
+# Configuration avec secrets
+config/config.json
+.env
+.env.local
+
+# Logs et runtime local
+logs/
+.runtime/
+_backup_v1/
+tmp/
+
+# Node
+node_modules/
+
+# Dossiers non nécessaires au déploiement
+01_langing page
+02_logos_et_charte
+03_image
+04_contenus_valides
+05_données_tableaux
+06_documents_communaux
+07_prompts
+08_TESTS
+10_demo

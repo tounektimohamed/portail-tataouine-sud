@@ -1,0 +1,305 @@
+﻿<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Commune de Tataouine Sud | Présentation & Territoire (بلدية تطاوين الجنوبية)</title>
+  <meta name="description" content="Découvrez la commune de Tataouine Sud : mot de bienvenue, imadas, compétences municipales et vision stratégique de développement local.">
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-fr="Aller au contenu principal" data-ar="الانتقال إلى المحتوى الرئيسي">Aller au contenu principal</a>
+
+  <!-- Header -->
+    <!-- En-tête / Navigation officielle épurée et 100% responsive -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-wrapper">
+        <img src="assets/images/logo_commune.png" alt="Armoiries de la Commune de Tataouine Sud" class="brand-logo">
+        <span class="brand-title" data-fr="Commune de Tataouine Sud" data-ar="بلدية تطاوين الجنوبية">Commune de Tataouine Sud</span>
+      </a>
+
+      <!-- Menu Navigation Desktop (Épuré & Non-encombrant) -->
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="demarches.html" class="nav-link" data-fr="Démarches" data-ar="الإجراءات">Démarches</a>
+        <a href="actualites.html" class="nav-link" data-fr="Actualités" data-ar="الأخبار">Actualités</a>
+        
+        <!-- Menu déroulant pour accéder à toutes les pages -->
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+            <span data-fr="Rubriques" data-ar="أقسام الموقع">Rubriques</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="index.html" class="dropdown-item" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+            <a href="commune.html" class="dropdown-item" data-fr="La commune" data-ar="البلدية">La commune</a>
+            <a href="projets.html" class="dropdown-item" data-fr="Projets" data-ar="المشاريع">Projets</a>
+            <a href="associations-jeunesse.html" class="dropdown-item" data-fr="Jeunesse & Asso" data-ar="الشباب والجمعيات">Jeunesse & Asso</a>
+            <a href="opportunites.html" class="dropdown-item" data-fr="Opportunités locales" data-ar="الفرص المحلية">Opportunités locales</a>
+            <a href="agenda.html" class="dropdown-item" data-fr="Agenda communal" data-ar="المواعيد والتظاهرات">Agenda communal</a>
+            <a href="reclamations.html" class="dropdown-item" data-fr="Réclamations" data-ar="الشكاوى والمقترحات">Réclamations</a>
+            <a href="mentions-legales.html" class="dropdown-item" data-fr="Mentions légales" data-ar="الإشعار القانوني">Mentions légales</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Actions : Langue, Urgences & Hamburger Mobile -->
+      <div class="nav-actions">
+        <button type="button" class="btn-lang" aria-label="Changer de langue vers l'arabe">
+          <span aria-hidden="true">🌐</span> <span class="lang-label">عربي</span>
+        </button>
+        <a href="contact.html" class="btn-urgent" data-fr="Urgences / Contact" data-ar="طوارئ / اتصل بنا">Urgences / Contact</a>
+        <button type="button" class="btn-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu de navigation">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tiroir mobile complet pour téléphones et tablettes -->
+      <nav class="mobile-nav-drawer" id="mobile-nav" aria-label="Navigation mobile">
+        <a href="contact.html" class="btn btn-amber" style="width: 100%; justify-content: center; margin-bottom: 0.5rem;" data-fr="Urgences / Contact" data-ar="طوارئ / اتصل بنا">
+          Urgences / Contact
+        </a>
+        <a href="index.html" class="mobile-link" data-fr="Accueil" data-ar="الرئيسية">Accueil <span aria-hidden="true">&rarr;</span></a>
+        <a href="commune.html" class="mobile-link" data-fr="La commune" data-ar="البلدية">La commune <span aria-hidden="true">&rarr;</span></a>
+        <a href="demarches.html" class="mobile-link" data-fr="Démarches administratives" data-ar="الإجراءات البلدية">Démarches <span aria-hidden="true">&rarr;</span></a>
+        <a href="actualites.html" class="mobile-link" data-fr="Actualités & Annonces" data-ar="الأخبار والبلاغات">Actualités <span aria-hidden="true">&rarr;</span></a>
+        <a href="projets.html" class="mobile-link" data-fr="Projets communaux" data-ar="المشاريع التنموية">Projets <span aria-hidden="true">&rarr;</span></a>
+        <a href="associations-jeunesse.html" class="mobile-link" data-fr="Vie associative & Jeunesse" data-ar="الشباب والجمعيات">Jeunesse & Asso <span aria-hidden="true">&rarr;</span></a>
+        <a href="opportunites.html" class="mobile-link" data-fr="Opportunités locales & Ksour" data-ar="الفرص المحلية والتراث">Opportunités <span aria-hidden="true">&rarr;</span></a>
+        <a href="agenda.html" class="mobile-link" data-fr="Agenda communal" data-ar="جدول المواعيد">Agenda <span aria-hidden="true">&rarr;</span></a>
+        <a href="reclamations.html" class="mobile-link" data-fr="Réclamations citoyennes" data-ar="الشكاوى والمقترحات">Réclamations <span aria-hidden="true">&rarr;</span></a>
+        <a href="mentions-legales.html" class="mobile-link" data-fr="Mentions légales" data-ar="الإشعار القانوني">Mentions légales <span aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    
+    <!-- Hero / En-tête de page -->
+    <section class="hero-wrapper">
+      <div class="hero-banner" style="padding: 3rem 2rem 3.5rem;">
+        <div class="hero-content">
+          <span class="badge-validation" style="margin-bottom: 1rem;" data-fr="Territoire & Institutions" data-ar="المجال الترابي والمؤسسات">Territoire & Institutions</span>
+          <h1 class="hero-title" data-fr="La Commune de Tataouine Sud" data-ar="بلدية تطاوين الجنوبية">
+            La Commune de Tataouine Sud
+          </h1>
+          <p class="hero-subtitle" data-fr="Histoire, découpage administratif, missions de service public et vision pour l'avenir de notre territoire." data-ar="التاريخ، التقسيم الإداري، مهام المرفق العام ورؤية المستقبل لمنطقتنا.">
+            Histoire, découpage administratif, missions de service public et vision pour l'avenir de notre territoire.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Mot de Bienvenue Institutionnel -->
+    <section class="section">
+      <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: center;">
+          <div>
+            <span class="badge-validation" data-fr="Message de l'autorité communale" data-ar="رسالة السلطة البلدية">Message de l'autorité communale</span>
+            <h2 style="margin-top: 0.5rem;" data-fr="Mot de Bienvenue Institutionnel" data-ar="كلمة الترحيب المؤسساتية">Mot de Bienvenue Institutionnel</h2>
+            <p data-fr="La commune de Tataouine Sud s'engage résolument dans une démarche de modernisation de ses services et de renforcement de la proximité citoyenne. À travers ce portail numérique communal, conçu et pensé en concertation avec les forces vives et la jeunesse de notre territoire, nous ouvrons un canal direct d'information, de transparence administrative et de valorisation de nos initiatives locales." data-ar="تنخرط بلدية تطاوين الجنوبية بكل عزم في مسار تحديث خدماتها وتعزيز القرب من المواطنين. من خلال هذه البوابة الرقمية البلدية، التي تم تصورها بالتشاور مع القوى الحية وشباب منطقتنا، نفتح قناة مباشرة للإعلام، والشفافية الإدارية، وتثمين المبادرات المحلية.">
+              La commune de Tataouine Sud s'engage résolument dans une démarche de modernisation de ses services et de renforcement de la proximité citoyenne. À travers ce portail numérique communal, conçu et pensé en concertation avec les forces vives et la jeunesse de notre territoire, nous ouvrons un canal direct d'information, de transparence administrative et de valorisation de nos initiatives locales.
+            </p>
+            <p data-fr="Notre ambition est d'offrir à chaque habitant, association, acteur économique et membre de notre diaspora un accès simplifié aux démarches municipales, aux opportunités de développement et à l'actualité de nos arrondissements." data-ar="طموحنا هو تمكين كل متساكن، جمعية، فاعل اقتصادي، وأبناء جاليتنا بالخارج من نفاذ مبسط إلى المعاملات البلدية وفرص التنمية ومستجدات عماداتنا.">
+              Notre ambition est d'offrir à chaque habitant, association, acteur économique et membre de notre diaspora un accès simplifié aux démarches municipales, aux opportunités de développement et à l'actualité de nos arrondissements.
+            </p>
+            <div style="margin-top: 1.5rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--color-sand-gold);">
+              <div style="font-weight: 700; color: var(--color-primary);" data-fr="Le Conseil & Secrétariat Général Municipal" data-ar="المجلس والكتابة العامة للبلدية">Le Conseil & Secrétariat Général Municipal</div>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted);">[DONNÉE À VALIDER PAR LA COMMUNE]</div>
+            </div>
+          </div>
+          <div>
+            <img src="assets/images/tataouine_panneau.jpg" alt="Panneau indicateur routier officiel de Tataouine" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-card); width: 100%; max-height: 420px; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Présentation Géographique et Territoriale -->
+    <section class="section" style="background-color: #ffffff; border-top: 1px solid var(--color-border-card); border-bottom: 1px solid var(--color-border-card);">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-fr="Présentation Géographique & Territoriale" data-ar="التقديم الجغرافي والترابي">Présentation Géographique & Territoriale</h2>
+          <p data-fr="Situation géographique, imadas et données clés de la commune" data-ar="الموقع الجغرافي، العمادات والمعطيات الأساسية">
+            Situation géographique, imadas et données clés de la commune
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <!-- Localisation -->
+          <div class="card" style="padding: 1.75rem;">
+            <h3 style="color: var(--color-primary);" data-fr="Localisation & Cadre Naturel" data-ar="الموقع والإطار الطبيعي">Localisation & Cadre Naturel</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+              <li><strong>Gouvernorat :</strong> Tataouine (ولاية تطاوين)</li>
+              <li><strong>Délégation :</strong> Tataouine Sud (معتمدية تطاوين الجنوبية)</li>
+              <li><strong>Carrefour stratégique :</strong> Sud-Est tunisien, entre le plateau du Dahar, la plaine de la Jeffara et les zones sahariennes.</li>
+              <li><strong>Superficie territoriale :</strong> <span class="badge-validation">[DONNÉE À VALIDER] km²</span></li>
+              <li><strong>Population totale :</strong> <span class="badge-validation">[DONNÉE À VALIDER] hab.</span></li>
+            </ul>
+          </div>
+
+          <!-- Imadas / Secteurs -->
+          <div class="card" style="padding: 1.75rem;">
+            <h3 style="color: var(--color-primary);" data-fr="Arrondissements & Imadas" data-ar="الدوائر والعمادات المغطاة">Arrondissements & Imadas</h3>
+            <p data-fr="Le territoire communal regroupe les secteurs administratifs suivants :" data-ar="يغطي المجال البلدي العمادات والقطاعات الإدارية التالية:">
+              Le territoire communal regroupe les secteurs administratifs suivants :
+            </p>
+            <ul style="display: flex; flex-direction: column; gap: 0.6rem; margin-inline-start: 1.25rem;">
+              <li><strong>Tataouine Ville Sud</strong> (تطاوين المدينة الجنوبية)</li>
+              <li><strong>El Ghorghar</strong> (الغرغار)</li>
+              <li><strong>Maztouria</strong> (مزطورة)</li>
+              <li><strong>Rogba</strong> (الرقبة)</li>
+              <li><strong>Bir Lahmar Sud / </strong> <span class="badge-validation">[LISTE EXACTE À VALIDER]</span></li>
+            </ul>
+          </div>
+
+          <!-- Patrimoine Ksour -->
+          <div class="card" style="padding: 1.75rem;">
+            <h3 style="color: var(--color-primary);" data-fr="Patrimoine & Histoire" data-ar="التراث والتاريخ">Patrimoine & Histoire</h3>
+            <p data-fr="Tataouine Sud est le berceau d'une civilisation plurimillénaire caractérisée par ses villages de crête fortifiés (Chenini, Guermessa) et ses Ksour historiques majestueux." data-ar="تعتبر تطاوين الجنوبية مهد حضارة ضاربة في القدم تميزت بالقرى الجبلية الحصينة (شنني، ڨرماسة) والقصور الصحراوية التاريخية المهيبة.">
+              Tataouine Sud est le berceau d'une civilisation plurimillénaire caractérisée par ses villages de crête fortifiés (Chenini, Guermessa) et ses Ksour historiques majestueux.
+            </p>
+            <div style="margin-top: 1rem;">
+              <a href="opportunites.html" class="btn btn-outline btn-sm" data-fr="Découvrir le patrimoine &rarr;" data-ar="استكشاف التراث &larr;">Découvrir le patrimoine &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Missions et Compétences Municipales -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-fr="Missions et Compétences Municipales" data-ar="مهام واختصاصات البلدية">Missions et Compétences Municipales</h2>
+          <p data-fr="Conformément aux dispositions du Code des Collectivités Locales tunisien" data-ar="طبقا لمقتضيات مجلة الجماعات المحلية التونسية">
+            Conformément aux dispositions du Code des Collectivités Locales tunisien
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon-box icon-civil">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3 class="service-title" data-fr="État civil & Légalisation" data-ar="الحالة المدنية والتعريف بالإمضاء">État civil & Légalisation</h3>
+            <p class="service-desc" data-fr="Gestion des registres de naissance, mariage et décès, délivrance des actes officiels et égalisation de signatures." data-ar="إدارة سجلات الولادات والزواج والوفيات، تسليم الوثائق الرسمية، وإجراءات التعريف بالإمضاء.">
+              Gestion des registres de naissance, mariage et décès, délivrance des actes officiels et égalisation de signatures.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-box icon-youth">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3 class="service-title" data-fr="Urbanisme & Aménagement" data-ar="التهيئة العمرانية ورخص البناء">Urbanisme & Aménagement</h3>
+            <p class="service-desc" data-fr="Instruction des permis de bâtir, suivi du Plan d'Aménagement Urbain (PAU) et délivrance des autorisations d'alignement." data-ar="دراسة مطالب رخص البناء، متابعة مثال التهيئة العمرانية، ومراقبة مطابقة المباني.">
+              Instruction des permis de bâtir, suivi du Plan d'Aménagement Urbain (PAU) et délivrance des autorisations d'alignement.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-box icon-signal">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <h3 class="service-title" data-fr="Voirie & Propreté Urbaine" data-ar="الطرقات والنظافة والبيئة">Voirie & Propreté Urbaine</h3>
+            <p class="service-desc" data-fr="Collecte des déchets ménagers, entretien de la signalisation routière, maintenance de l'éclairage public et hygiène." data-ar="رفع الفضلات المنزلية، صيانة الطرقات والتشوير، التنوير العمومي، وحفظ الصحة والمحيط.">
+              Collecte des déchets ménagers, entretien de la signalisation routière, maintenance de l'éclairage public et hygiène.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Vision Stratégique -->
+    <section class="section" style="background-color: #ffffff; border-top: 1px solid var(--color-border-card);">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-fr="Vision Stratégique & Développement Durable" data-ar="الرؤية الاستراتيجية والتنمية المستدامة">Vision Stratégique & Développement Durable</h2>
+          <p data-fr="Les trois piliers d'action pour le mandat communal" data-ar="محاور العمل الرئيسية للمخطط البلدي">
+            Les trois piliers d'action pour le mandat communal
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="card" style="padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;" aria-hidden="true">🌱</div>
+            <h3 style="color: var(--color-primary);" data-fr="Résilience Climatique" data-ar="الصمود المناخي والبيئي">Résilience Climatique</h3>
+            <p class="card-text" data-fr="Préservation des ressources hydriques rares, valorisation de l'énergie solaire, et verdissement urbain adapté au climat aride." data-ar="المحافظة على الموارد المائية، تثمين الطاقة الشمسية النظيفة، والتشجير الحضري المتأقلم مع الجفاف.">
+              Préservation des ressources hydriques rares, valorisation de l'énergie solaire, et verdissement urbain adapté au climat aride.
+            </p>
+          </div>
+
+          <div class="card" style="padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;" aria-hidden="true">🏛️</div>
+            <h3 style="color: var(--color-primary);" data-fr="Patrimoine & Écotourisme" data-ar="تثمين التراث والسياحة البيئية">Patrimoine & Écotourisme</h3>
+            <p class="card-text" data-fr="Mise en valeur des circuits géologiques, restauration des ksour sahariens et appui à l'artisanat traditionnel du Sud." data-ar="تثمين المسالك الجيولوجية، صيانة القصور الصحراوية، ودعم منتجات الصناعات التقليدية الواحية.">
+              Mise en valeur des circuits géologiques, restauration des ksour sahariens et appui à l'artisanat traditionnel du Sud.
+            </p>
+          </div>
+
+          <div class="card" style="padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;" aria-hidden="true">🤝</div>
+            <h3 style="color: var(--color-primary);" data-fr="Jeunesse & Démocratie Participative" data-ar="الشباب والديمقراطية التشاركية">Jeunesse & Démocratie Participative</h3>
+            <p class="card-text" data-fr="Encouragement de l'entrepreneuriat des jeunes, concertations pour le budget participatif et renforcement du lien diaspora." data-ar="تشجيع ريادة أعمال الشباب، جلسات الميزانية التشاركية، وتوطيد صلة التواصل مع الجالية بالخارج.">
+              Encouragement de l'entrepreneuriat des jeunes, concertations pour le budget participatif et renforcement du lien diaspora.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-title">
+            <img src="assets/images/logo_commune.png" alt="Sceau officiel" class="footer-logo">
+            <div class="footer-brand-name">Commune de Tataouine Sud</div>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.9rem;">Hôtel de Ville de Tataouine Sud, Boulevard de l'Environnement, 3200 Tataouine.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Services & Démarches</h3>
+          <ul class="footer-links">
+            <li><a href="demarches.html#etat-civil" class="footer-link">Extraits d'état civil</a></li>
+            <li><a href="demarches.html#permis-batir" class="footer-link">Permis de bâtir</a></li>
+            <li><a href="reclamations.html" class="footer-link">Signalement d'incidents</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Liens Utiles</h3>
+          <ul class="footer-links">
+            <li><a href="commune.html" class="footer-link">La commune</a></li>
+            <li><a href="projets.html" class="footer-link">Projets communaux</a></li>
+            <li><a href="mentions-legales.html" class="footer-link">Mentions légales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Horaires</h3>
+          <div class="footer-hours-box">
+            <div>Lun-Jeu : 08h30-12h30 & 13h30-17h30</div>
+            <div>Ven : 08h00-13h00 & 14h30-17h30</div>
+            <div>Sam : Permanence État Civil <span class="badge-validation">À VALIDER</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Commune de Tataouine Sud &mdash; Tous droits r&eacute;serv&eacute;s</div>`r`n    </div>`r`n  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+

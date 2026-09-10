@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de Bord Administratif | Commune de Tataouine Sud</title>
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+  <!-- Barre de navigation d'administration -->
+  <header class="admin-navbar">
+    <div class="admin-nav-brand">
+      <span>🏛️</span>
+      <span>Administration &bull; Commune de Tataouine Sud (بلدية تطاوين الجنوبية)</span>
+    </div>
+    <div class="admin-nav-user">
+      <span id="userBadge" class="badge-role badge-agent">Agent</span>
+      <span id="userName" style="font-weight: 600;">Chargement...</span>
+      <a href="/" target="_blank" class="btn-secondary-admin" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">Voir site public ↗</a>
+      <button id="btnLogout" class="btn-secondary-admin" style="font-size: 0.8rem; padding: 0.35rem 0.75rem; color: var(--admin-red);">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <!-- Messages d'alerte / notification -->
+    <div id="globalAdminAlert" class="alert-box alert-success" style="display: none;" role="alert"></div>
+
+    <!-- Grille des statistiques en temps réel -->
+    <section class="stats-grid" aria-label="Statistiques des signalements">
+      <div class="stat-card">
+        <div class="stat-title">Total Signalements</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">Nouveaux / Reçus</div>
+        <div class="stat-value" id="statNouveaux" style="color: var(--admin-amber);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">En cours d'instruction</div>
+        <div class="stat-value" id="statEnCours" style="color: var(--admin-blue);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">Traités avec succès</div>
+        <div class="stat-value" id="statTraites" style="color: var(--admin-emerald);">0</div>
+      </div>
+    </section>
+
+    <!-- Barre de filtrage avancée -->
+    <section class="filter-bar" aria-label="Filtres de recherche">
+      <div class="filter-group">
+        <label for="filterStatus" class="form-label">Statut :</label>
+        <select id="filterStatus" class="form-select">
+          <option value="">Tous les statuts</option>
+          <option value="nouveau">Nouveau</option>
+          <option value="recue">Reçue</option>
+          <option value="en_cours">En cours</option>
+          <option value="traitee">Traitée</option>
+          <option value="classee">Classée</option>
+          <option value="rejetee">Rejetée</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterCategory" class="form-label">Catégorie :</label>
+        <select id="filterCategory" class="form-select">
+          <option value="">Toutes les catégories</option>
+          <option value="voirie">Voirie & Chaussée</option>
+          <option value="eclairage">Éclairage public</option>
+          <option value="proprete">Propreté & Déchets</option>
+          <option value="espaces-verts">Espaces verts</option>
+          <option value="suggestion">Idée / Suggestion</option>
+          <option value="autre">Autre demande</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterQuartier" class="form-label">Arrondissement / Imada :</label>
+        <select id="filterQuartier" class="form-select">
+          <option value="">Tous les secteurs</option>
+          <option value="ville-sud">Tataouine Ville Sud</option>
+          <option value="el-ghorghar">El Ghorghar</option>
+          <option value="maztouria">Maztouria</option>
+          <option value="rogba">Rogba</option>
+          <option value="bir-lahmar-sud">Bir Lahmar Sud</option>
+        </select>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; align-items: flex-end;">
+        <button id="btnResetFilters" class="btn-secondary-admin">Réinitialiser</button>
+        <button id="btnExportCsv" class="btn-primary-admin" style="display: none;">Exporter CSV ⭳</button>
+        <button id="btnAuditLogs" class="btn-secondary-admin" style="display: none;">Journaux d'audit 📋</button>
+      </div>
+    </section>
+
+    <!-- Tableau des demandes citoyennes -->
+    <section class="table-card" aria-label="Liste des signalements">
+      <div class="table-header-bar">
+        <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--admin-primary);">
+          Signalements enregistrés (<span id="reclamationsCount">0</span>)
+        </h2>
+        <div style="font-size: 0.85rem; color: var(--admin-text-muted);">
+          Données nominatives masquées en vue liste (Confidentialité Loi n° 2004-63)
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Référence</th>
+              <th>Date & Heure</th>
+              <th>Catégorie</th>
+              <th>Secteur / Imada</th>
+              <th>Statut</th>
+              <th>Usager</th>
+              <th style="text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="reclamationsTableBody">
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 2rem; color: var(--admin-text-muted);">
+                Chargement des signalements...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modale d'instruction détaillée d'un signalement -->
+  <div id="detailModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="modalRefTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalRefTitle" style="font-size: 1.25rem; font-weight: 700; color: var(--admin-primary);">Détail du Signalement</h2>
+          <span id="modalHeaderStatus" class="status-badge status-nouveau" style="margin-top: 0.25rem;">Nouveau</span>
+        </div>
+        <button id="btnCloseModal" class="btn-secondary-admin" style="padding: 0.25rem 0.5rem; font-size: 1.1rem;" aria-label="Fermer la modale">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modalAlert" class="alert-box alert-success" style="display: none;"></div>
+
+        <div class="detail-row">
+          <span class="detail-label">Référence publique :</span>
+          <strong id="detailRef" style="color: var(--admin-amber);">-</strong>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Date d'enregistrement :</span>
+          <span id="detailDate">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Catégorie :</span>
+          <span id="detailCategory">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Arrondissement / Imada :</span>
+          <span id="detailQuartier">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Localisation précise :</span>
+          <span id="detailAdresse">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Identité du citoyen :</span>
+          <strong id="detailCitizen">-</strong>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Contact (Email/Tél) :</span>
+          <span id="detailContact">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Consentement légal :</span>
+          <span style="color: var(--admin-emerald); font-weight: 600;">✓ Validé (Loi n° 2004-63)</span>
+        </div>
+
+        <div style="margin-top: 1.25rem;">
+          <span class="detail-label" style="display: block; margin-bottom: 0.4rem;">Description du problème / Suggestion :</span>
+          <div id="detailDescription" style="background: #f8fafc; border: 1px solid var(--admin-border); border-radius: 6px; padding: 1rem; font-size: 0.95rem; white-space: pre-wrap; line-height: 1.6;">-</div>
+        </div>
+
+        <!-- Section de modification du statut administratif -->
+        <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 2px dashed var(--admin-border);">
+          <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--admin-primary);">Mise à jour du statut d'instruction</h3>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;">
+            <div style="flex: 1; min-width: 200px;">
+              <label for="updateStatusSelect" class="form-label">Nouveau statut :</label>
+              <select id="updateStatusSelect" class="form-select">
+                <option value="nouveau">Nouveau</option>
+                <option value="recue">Reçue (Prise en compte)</option>
+                <option value="en_cours">En cours d'instruction</option>
+                <option value="traitee">Traitée (Clôturée avec succès)</option>
+                <option value="classee" class="resp-only">Classée sans suite</option>
+                <option value="rejetee" class="resp-only">Rejetée (Non conforme)</option>
+              </select>
+            </div>
+            <div style="flex: 2; min-width: 200px;">
+              <label for="updateStatusNote" class="form-label">Note administrative interne (optionnelle) :</label>
+              <input type="text" id="updateStatusNote" class="form-input" placeholder="Ex : Équipe technique dépêchée sur place">
+            </div>
+            <button id="btnSaveStatus" class="btn-primary-admin" style="height: 42px;">Enregistrer le statut</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnCloseModalFooter" class="btn-secondary-admin">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale des journaux d'audit (Responsable de service) -->
+  <div id="auditModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="modalAuditTitle">
+    <div class="modal-content" style="max-width: 900px;">
+      <div class="modal-header">
+        <h2 id="modalAuditTitle" style="font-size: 1.25rem; font-weight: 700; color: var(--admin-primary);">Registre d'Audit Administratif</h2>
+        <button id="btnCloseAuditModal" class="btn-secondary-admin" style="padding: 0.25rem 0.5rem; font-size: 1.1rem;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Date & Heure (UTC)</th>
+                <th>Agent</th>
+                <th>Action</th>
+                <th>Cible</th>
+                <th>Détails</th>
+                <th>Adresse IP</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr>
+                <td colspan="6" style="text-align: center; padding: 1.5rem;">Chargement des journaux...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnCloseAuditFooter" class="btn-secondary-admin">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin/assets/admin.js"></script>
+</body>
+</html>

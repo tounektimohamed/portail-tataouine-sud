@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion Administration Municipale | Commune de Tataouine Sud</title>
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body class="login-body">
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <img src="/assets/images/logo_commune.png" alt="Armoiries de Tataouine Sud" class="login-logo" onerror="this.style.display='none'">
+        <h1 class="login-title">Espace d'Administration</h1>
+        <p class="login-subtitle">Commune de Tataouine Sud &bull; بلدية تطاوين الجنوبية</p>
+        <span class="badge-role" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd;">Accès réservé aux agents habilités</span>
+      </div>
+
+      <div id="loginAlert" class="alert-box alert-error" style="display: none;" role="alert" aria-live="assertive"></div>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="form-group">
+          <label for="username" class="form-label">Identifiant agent ou responsable :</label>
+          <input type="text" id="username" name="username" class="form-input" required autocomplete="username" placeholder="Ex : agent_technique" autofocus>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Mot de passe de sécurité :</label>
+          <input type="password" id="password" name="password" class="form-input" required autocomplete="current-password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+        </div>
+
+        <div class="form-group" style="margin-top: 1.5rem;">
+          <button type="submit" id="btnLoginSubmit" class="btn-primary-admin" style="width: 100%;">
+            Se connecter à l'espace de gestion &rarr;
+          </button>
+        </div>
+      </form>
+
+      <div class="login-footer">
+        <p>&copy; 2026 Commune de Tataouine Sud &bull; Sécurité conforme Loi n° 2004-63</p>
+        <p><a href="/" class="login-back-link">&larr; Retour au portail citoyen public</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("adminLoginForm");
+      const alertBox = document.getElementById("loginAlert");
+      const submitBtn = document.getElementById("btnLoginSubmit");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        alertBox.style.display = "none";
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (!username || !password) {
+          alertBox.textContent = "Veuillez renseigner votre identifiant et votre mot de passe.";
+          alertBox.style.display = "block";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Vérification en cours...";
+
+        try {
+          const res = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+          });
+
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            window.location.href = "/admin/dashboard";
+          } else {
+            alertBox.textContent = data.message || "Échec de l'authentification.";
+            alertBox.style.display = "block";
+            document.getElementById("password").value = "";
+            document.getElementById("password").focus();
+          }
+        } catch (err) {
+          alertBox.textContent = "Erreur de connexion au serveur d'administration.";
+          alertBox.style.display = "block";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Se connecter à l'espace de gestion →";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

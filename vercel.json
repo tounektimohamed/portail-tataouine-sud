@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "name": "portail-tataouine-sud",
+  "builds": [
+    { "src": "public/**", "use": "@vercel/static" },
+    { "src": "api/server.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "^/$", "dest": "/public/index.html" },
+    { "src": "^/api/(.*)", "dest": "api/server.js" },
+    { "src": "^/admin($|/.*)", "dest": "api/server.js" },
+    { "src": "^/(.*)", "dest": "public/$1" }
+  ]
+}

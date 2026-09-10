@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vie Associative & Espace Jeunesse | Commune de Tataouine Sud (الجمعيات والشباب)</title>
+  <meta name="description" content="Annuaire des associations locales de Tataouine Sud et Espace Jeunesse : formations, micro-projets, bénévolat et initiatives citoyennes.">
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-fr="Aller au contenu principal" data-ar="الانتقال إلى المحتوى الرئيسي">Aller au contenu principal</a>
+
+    <!-- En-tête / Navigation officielle épurée et 100% responsive -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-wrapper">
+        <img src="assets/images/logo_commune.png" alt="Armoiries de la Commune de Tataouine Sud" class="brand-logo">
+        <span class="brand-title" data-fr="Commune de Tataouine Sud" data-ar="بلدية تطاوين الجنوبية">Commune de Tataouine Sud</span>
+      </a>
+
+      <!-- Menu Navigation Desktop (Épuré & Non-encombrant) -->
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="demarches.html" class="nav-link" data-fr="Démarches" data-ar="الإجراءات">Démarches</a>
+        <a href="actualites.html" class="nav-link" data-fr="Actualités" data-ar="الأخبار">Actualités</a>
+        
+        <!-- Menu déroulant pour accéder à toutes les pages -->
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+            <span data-fr="Rubriques" data-ar="أقسام الموقع">Rubriques</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="index.html" class="dropdown-item" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+            <a href="commune.html" class="dropdown-item" data-fr="La commune" data-ar="البلدية">La commune</a>
+            <a href="projets.html" class="dropdown-item" data-fr="Projets" data-ar="المشاريع">Projets</a>
+            <a href="associations-jeunesse.html" class="dropdown-item" data-fr="Jeunesse & Asso" data-ar="الشباب والجمعيات">Jeunesse & Asso</a>
+            <a href="opportunites.html" class="dropdown-item" data-fr="Opportunités locales" data-ar="الفرص المحلية">Opportunités locales</a>
+            <a href="agenda.html" class="dropdown-item" data-fr="Agenda communal" data-ar="المواعيد والتظاهرات">Agenda communal</a>
+            <a href="reclamations.html" class="dropdown-item" data-fr="Réclamations" data-ar="الشكاوى والمقترحات">Réclamations</a>
+            <a href="mentions-legales.html" class="dropdown-item" data-fr="Mentions légales" data-ar="الإشعار القانوني">Mentions légales</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Actions : Langue, Urgences & Hamburger Mobile -->
+      <div class="nav-actions">
+        <button type="button" class="btn-lang" aria-label="Changer de langue vers l'arabe">
+          <span aria-hidden="true">🌐</span> <span class="lang-label">عربي</span>
+        </button>
+        <a href="contact.html" class="btn-urgent" data-fr="Urgences / Contact" data-ar="طوارئ / اتصل بنا">Urgences / Contact</a>
+        <button type="button" class="btn-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu de navigation">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tiroir mobile complet pour téléphones et tablettes -->
+      <nav class="mobile-nav-drawer" id="mobile-nav" aria-label="Navigation mobile">
+        <a href="contact.html" class="btn btn-amber" style="width: 100%; justify-content: center; margin-bottom: 0.5rem;" data-fr="Urgences / Contact" data-ar="طوارئ / اتصل بنا">
+          Urgences / Contact
+        </a>
+        <a href="index.html" class="mobile-link" data-fr="Accueil" data-ar="الرئيسية">Accueil <span aria-hidden="true">&rarr;</span></a>
+        <a href="commune.html" class="mobile-link" data-fr="La commune" data-ar="البلدية">La commune <span aria-hidden="true">&rarr;</span></a>
+        <a href="demarches.html" class="mobile-link" data-fr="Démarches administratives" data-ar="الإجراءات البلدية">Démarches <span aria-hidden="true">&rarr;</span></a>
+        <a href="actualites.html" class="mobile-link" data-fr="Actualités & Annonces" data-ar="الأخبار والبلاغات">Actualités <span aria-hidden="true">&rarr;</span></a>
+        <a href="projets.html" class="mobile-link" data-fr="Projets communaux" data-ar="المشاريع التنموية">Projets <span aria-hidden="true">&rarr;</span></a>
+        <a href="associations-jeunesse.html" class="mobile-link" data-fr="Vie associative & Jeunesse" data-ar="الشباب والجمعيات">Jeunesse & Asso <span aria-hidden="true">&rarr;</span></a>
+        <a href="opportunites.html" class="mobile-link" data-fr="Opportunités locales & Ksour" data-ar="الفرص المحلية والتراث">Opportunités <span aria-hidden="true">&rarr;</span></a>
+        <a href="agenda.html" class="mobile-link" data-fr="Agenda communal" data-ar="جدول المواعيد">Agenda <span aria-hidden="true">&rarr;</span></a>
+        <a href="reclamations.html" class="mobile-link" data-fr="Réclamations citoyennes" data-ar="الشكاوى والمقترحات">Réclamations <span aria-hidden="true">&rarr;</span></a>
+        <a href="mentions-legales.html" class="mobile-link" data-fr="Mentions légales" data-ar="الإشعار القانوني">Mentions légales <span aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-wrapper">
+      <div class="hero-banner" style="padding: 3rem 2rem 3.5rem;">
+        <div class="hero-content">
+          <span class="badge-validation" style="margin-bottom: 1rem;" data-fr="Forces Vives & Dynamiques Locales" data-ar="النسيج الجمعياتي وطاقات الشباب">Forces Vives & Dynamiques Locales</span>
+          <h1 class="hero-title" data-fr="Vie Associative & Espace Jeunesse" data-ar="العمل الجمعياتي وفضاء الشباب">
+            Vie Associative & Espace Jeunesse
+          </h1>
+          <p class="hero-subtitle" data-fr="Découvrez l'annuaire des associations de la commune et accédez aux opportunités d'insertion, de formation et de bénévolat." data-ar="دليل الجمعيات المعتمدة بتطاوين الجنوبية وبرامج دعم الشباب والمبادرات التنموية.">
+            Découvrez l'annuaire des associations de la commune et accédez aux opportunités d'insertion, de formation et de bénévolat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focus Espace Emploi Jeunes (Point d'ancrage de la carte de la landing page) -->
+    <section class="section" id="espace-jeunes" style="background-color: #ffffff; border-bottom: 1px solid var(--color-border-card);">
+      <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: center;">
+          <div>
+            <div class="service-icon-box icon-youth" style="width: 48px; height: 48px; margin-bottom: 1rem;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-9M12 13a4 4 0 100-8 4 4 0 000 8zM2 13h5M17 13h5M5 6l3 3M19 6l-3 3"/></svg>
+            </div>
+            <h2 data-fr="Espace Emploi & Initiatives Jeunes" data-ar="فضاء التشغيل والمبادرات الشبابية">Espace Emploi & Initiatives Jeunes</h2>
+            <p data-fr="La commune de Tataouine Sud met à disposition des jeunes diplômés et porteurs d'idées des modules d'accompagnement, des espaces de travail partagés et des passerelles vers les programmes d'appui nationaux et internationaux." data-ar="تضع بلدية تطاوين الجنوبية على ذمة الشباب وأصحاب المبادرات آليات مرافقة وفضاءات عمل مشتركة وربطا مع البرامج التنموية.">
+              La commune de Tataouine Sud met à disposition des jeunes diplômés et porteurs d'idées des modules d'accompagnement, des espaces de travail partagés et des passerelles vers les programmes d'appui nationaux et internationaux.
+            </p>
+            <ul style="display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem;">
+              <li><strong>Formations aux compétences numériques :</strong> Ateliers de codage, gestion de données et communication digitale.</li>
+              <li><strong>Soutien aux micro-projets d'économie verte :</strong> Écotourisme des ksour et valorisation des produits oasiens.</li>
+              <li><strong>Accompagnement administratif :</strong> Aide au montage de dossiers et accès aux financements de démarrage.</li>
+            </ul>
+            <a href="opportunites.html" class="btn btn-primary" data-fr="Explorer les opportunités locales &rarr;" data-ar="استكشاف الفرص المحلية &larr;">Explorer les opportunités locales &rarr;</a>
+          </div>
+          <div>
+            <img src="assets/images/oasis_saharienne.jpg" alt="Jeunesse et dynamique locale à Tataouine Sud" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-card); width: 100%; height: 340px; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Annuaire des Associations -->
+    <section class="section" id="annuaire">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-fr="Annuaire Officiel des Associations" data-ar="الدليل الرسمي للجمعيات">Annuaire Officiel des Associations</h2>
+          <p data-fr="Organisations de la société civile partenaires du développement local" data-ar="منظمات المجتمع المدني الشريكة في مسار التنمية المحلية">
+            Organisations de la société civile partenaires du développement local
+          </p>
+        </div>
+
+        <div class="filters-bar" role="toolbar" aria-label="Filtrer les associations">
+          <button type="button" class="filter-btn active" data-category="all" data-target=".assoc-item" data-fr="Toutes les associations" data-ar="كافة الجمعيات">Toutes les associations</button>
+          <button type="button" class="filter-btn" data-category="jeunesse" data-target=".assoc-item" data-fr="Jeunesse & Entrepreneuriat" data-ar="الشباب وريادة الأعمال">Jeunesse & Entrepreneuriat</button>
+          <button type="button" class="filter-btn" data-category="patrimoine" data-target=".assoc-item" data-fr="Culture & Patrimoine" data-ar="الثقافة والتراث">Culture & Patrimoine</button>
+          <button type="button" class="filter-btn" data-category="femme" data-target=".assoc-item" data-fr="Développement Rural & Femmes" data-ar="التنمية الريفية">Développement Rural</button>
+          <button type="button" class="filter-btn" data-category="sport" data-target=".assoc-item" data-fr="Sport & Loisirs" data-ar="الرياضة والأنشطة">Sport & Loisirs</button>
+          <button type="button" class="filter-btn" data-category="environnement" data-target=".assoc-item" data-fr="Environnement" data-ar="البيئة">Environnement</button>
+        </div>
+
+        <div class="card-grid">
+          <!-- Assoc 1 -->
+          <article class="card assoc-item" data-category="jeunesse">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge-validation">Création : 2018</span>
+                <span class="badge-validation" style="background:#dcfce7; color:#166534; border-color:#bbf7d0;">Statut : Validé</span>
+              </div>
+              <h3 class="card-title" data-fr="Association Jeunesse et Développement de Tataouine Sud" data-ar="جمعية الشباب والتنمية بتطاوين الجنوبية">
+                Association Jeunesse et Développement de Tataouine Sud
+              </h3>
+              <p class="card-text" data-fr="Encadrement des jeunes diplômés, formation aux compétences numériques et soutien aux micro-initiatives économiques." data-ar="تأطير أصحاب الشهادات العليا، التدريب على المهارات الرقمية ومساندة المشاريع الصغرى.">
+                Encadrement des jeunes diplômés, formation aux compétences numériques et soutien aux micro-initiatives économiques.
+              </p>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+                <div><strong>Lieu :</strong> Cité Ennour, Tataouine Sud</div>
+                <div><strong>Contact public :</strong> contact.ajdts@email.tn <span class="badge-validation">À VALIDER</span></div>
+              </div>
+              <div class="card-footer">
+                <span class="badge-validation">Jeunesse</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Assoc 2 -->
+          <article class="card assoc-item" data-category="patrimoine">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge-validation">Création : 2015</span>
+                <span class="badge-validation" style="background:#dcfce7; color:#166534; border-color:#bbf7d0;">Statut : Validé</span>
+              </div>
+              <h3 class="card-title" data-fr="Association de Sauvegarde du Patrimoine et des Ksour" data-ar="جمعية صيانة التراث والقصور الصحراوية">
+                Association de Sauvegarde du Patrimoine et des Ksour
+              </h3>
+              <p class="card-text" data-fr="Mise en valeur des sites historiques, organisation de circuits guidés et inventaire du patrimoine matériel et immatériel." data-ar="تثمين المعالم التاريخية، تنظيم المسالك السياحية وجرد التراث المادي واللامادي بالجنوب.">
+                Mise en valeur des sites historiques, organisation de circuits guidés et inventaire du patrimoine matériel et immatériel.
+              </p>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+                <div><strong>Lieu :</strong> Centre-Ville, Tataouine Sud</div>
+                <div><strong>Contact public :</strong> patrimoine.tatsud@email.tn <span class="badge-validation">À VALIDER</span></div>
+              </div>
+              <div class="card-footer">
+                <span class="badge-validation">Culture</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Assoc 3 -->
+          <article class="card assoc-item" data-category="femme">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge-validation">Création : 2020</span>
+                <span class="badge-validation" style="background:#dcfce7; color:#166534; border-color:#bbf7d0;">Statut : Validé</span>
+              </div>
+              <h3 class="card-title" data-fr="Association Femme Rurale et Développement Durable" data-ar="جمعية المرأة الريفية والتنمية المستدامة">
+                Association Femme Rurale et Développement Durable
+              </h3>
+              <p class="card-text" data-fr="Appui à l'autonomisation économique des artisanes, commercialisation des produits du terroir et valorisation du tissage." data-ar="دعم التمكين الاقتصادي للحرفيات، تسويق منتجات التراث وتثمين صناعة النسيج التقليدي.">
+                Appui à l'autonomisation économique des artisanes, commercialisation des produits du terroir et valorisation du tissage.
+              </p>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+                <div><strong>Lieu :</strong> Maztouria, Délégation Tataouine Sud</div>
+                <div><strong>Contact public :</strong> <span class="badge-validation">[DONNÉE À VALIDER PAR LA COMMUNE]</span></div>
+              </div>
+              <div class="card-footer">
+                <span class="badge-validation">Développement Rural</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Assoc 4 -->
+          <article class="card assoc-item" data-category="sport">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge-validation">Création : 2012</span>
+                <span class="badge-validation" style="background:#fef3c7; color:#92400e; border-color:#fde68a;">À vérifier</span>
+              </div>
+              <h3 class="card-title" data-fr="Club Sportif Municipal de Tataouine Sud" data-ar="النادي الرياضي البلدي بتطاوين الجنوبية">
+                Club Sportif Municipal de Tataouine Sud
+              </h3>
+              <p class="card-text" data-fr="Formation sportive pour enfants et jeunes (athlétisme, handball, football de quartier) et organisation de tournois scolaires." data-ar="تأطير وتدريب الناشئة (ألعاب القوى، كرة اليد، كرة القدم) وتنظيم الدورات المدرسية.">
+                Formation sportive pour enfants et jeunes (athlétisme, handball, football de quartier) et organisation de tournois scolaires.
+              </p>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+                <div><strong>Lieu :</strong> Complexe Sportif Municipal</div>
+                <div><strong>Contact public :</strong> <span class="badge-validation">[DONNÉE À VALIDER PAR LA COMMUNE]</span></div>
+              </div>
+              <div class="card-footer">
+                <span class="badge-validation">Sport & Loisirs</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Assoc 5 -->
+          <article class="card assoc-item" data-category="environnement">
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge-validation">Création : 2022</span>
+                <span class="badge-validation" style="background:#dcfce7; color:#166534; border-color:#bbf7d0;">Statut : Validé</span>
+              </div>
+              <h3 class="card-title" data-fr="Association Environnement et Éco-Citoyenneté" data-ar="جمعية البيئة والمواطنة الإيكولوجية">
+                Association Environnement et Éco-Citoyenneté
+              </h3>
+              <p class="card-text" data-fr="Campagnes régulières de reboisement, sensibilisation au tri sélectif et valorisation du compostage participatif." data-ar="حملات تشجير دورية، التوعية بفرز النفايات وتثمين التسميد العضوي التشاركي.">
+                Campagnes régulières de reboisement, sensibilisation au tri sélectif et valorisation du compostage participatif.
+              </p>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+                <div><strong>Lieu :</strong> El Ghorghar</div>
+                <div><strong>Contact public :</strong> contact.eco.tsud@email.tn <span class="badge-validation">À VALIDER</span></div>
+              </div>
+              <div class="card-footer">
+                <span class="badge-validation">Environnement</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-title">
+            <img src="assets/images/logo_commune.png" alt="Sceau officiel" class="footer-logo">
+            <div class="footer-brand-name">Commune de Tataouine Sud</div>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.9rem;">Appui à la jeunesse et partenariat avec le tissu associatif local.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Espace Jeunesse</h3>
+          <ul class="footer-links">
+            <li><a href="#espace-jeunes" class="footer-link">Formations numériques</a></li>
+            <li><a href="#annuaire" class="footer-link">Annuaire associatif</a></li>
+            <li><a href="opportunites.html" class="footer-link">Micro-projets économiques</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Initiatives Locales</h3>
+          <ul class="footer-links">
+            <li><a href="reclamations.html" class="footer-link">Proposer une initiative</a></li>
+            <li><a href="agenda.html" class="footer-link">Événements sportifs & culturels</a></li>
+            <li><a href="mentions-legales.html" class="footer-link">Mentions légales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Contact Jeunesse</h3>
+          <div class="footer-hours-box">
+            <div>Maison des Jeunes de Tataouine Sud</div>
+            <div>Complexe Sportif Municipal</div>
+            <div>Email : jeunesse@commune-tataouinesud.tn</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Commune de Tataouine Sud &mdash; Tous droits r&eacute;serv&eacute;s</div>`r`n    </div>`r`n  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+

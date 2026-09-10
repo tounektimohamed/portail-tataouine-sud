@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets et Initiatives Communales | Commune de Tataouine Sud (المشاريع والمبادرات)</title>
+  <meta name="description" content="Suivez l'état d'avancement des grands projets d'aménagement et de transition écologique de la commune de Tataouine Sud.">
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-fr="Aller au contenu principal" data-ar="الانتقال إلى المحتوى الرئيسي">Aller au contenu principal</a>
+
+    <!-- En-tête / Navigation officielle épurée et 100% responsive -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-wrapper">
+        <img src="assets/images/logo_commune.png" alt="Armoiries de la Commune de Tataouine Sud" class="brand-logo">
+        <span class="brand-title" data-fr="Commune de Tataouine Sud" data-ar="بلدية تطاوين الجنوبية">Commune de Tataouine Sud</span>
+      </a>
+
+      <!-- Menu Navigation Desktop (Épuré & Non-encombrant) -->
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="demarches.html" class="nav-link" data-fr="Démarches" data-ar="الإجراءات">Démarches</a>
+        <a href="actualites.html" class="nav-link" data-fr="Actualités" data-ar="الأخبار">Actualités</a>
+        
+        <!-- Menu déroulant pour accéder à toutes les pages -->
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+            <span data-fr="Rubriques" data-ar="أقسام الموقع">Rubriques</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="index.html" class="dropdown-item" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+            <a href="commune.html" class="dropdown-item" data-fr="La commune" data-ar="البلدية">La commune</a>
+            <a href="projets.html" class="dropdown-item" data-fr="Projets" data-ar="المشاريع">Projets</a>
+            <a href="associations-jeunesse.html" class="dropdown-item" data-fr="Jeunesse & Asso" data-ar="الشباب والجمعيات">Jeunesse & Asso</a>
+            <a href="opportunites.html" class="dropdown-item" data-fr="Opportunités locales" data-ar="الفرص المحلية">Opportunités locales</a>
+            <a href="agenda.html" class="dropdown-item" data-fr="Agenda communal" data-ar="المواعيد والتظاهرات">Agenda communal</a>
+            <a href="reclamations.html" class="dropdown-item" data-fr="Réclamations" data-ar="الشكاوى والمقترحات">Réclamations</a>
+            <a href="mentions-legales.html" class="dropdown-item" data-fr="Mentions légales" data-ar="الإشعار القانوني">Mentions légales</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Actions : Langue, Urgences & Hamburger Mobile -->
+      <div class="nav-actions">
+        <button type="button" class="btn-lang" aria-label="Changer de langue vers l'arabe">
+          <span aria-hidden="true">🌐</span> <span class="lang-label">عربي</span>
+        </button>
+        <a href="contact.html" class="btn-urgent" data-fr="Urgences / Contact" data-ar="طوارئ / اتصل بنا">Urgences / Contact</a>
+        <button type="button" class="btn-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu de navigation">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tiroir mobile complet pour téléphones et tablettes -->
+      <nav class="mobile-nav-drawer" id="mobile-nav" aria-label="Navigation mobile">
+        <a href="contact.html" class="btn btn-amber" style="width: 100%; justify-content: center; margin-bottom: 0.5rem;" data-fr="Urgences / Contact" data-ar="طوارئ / اتصل بنا">
+          Urgences / Contact
+        </a>
+        <a href="index.html" class="mobile-link" data-fr="Accueil" data-ar="الرئيسية">Accueil <span aria-hidden="true">&rarr;</span></a>
+        <a href="commune.html" class="mobile-link" data-fr="La commune" data-ar="البلدية">La commune <span aria-hidden="true">&rarr;</span></a>
+        <a href="demarches.html" class="mobile-link" data-fr="Démarches administratives" data-ar="الإجراءات البلدية">Démarches <span aria-hidden="true">&rarr;</span></a>
+        <a href="actualites.html" class="mobile-link" data-fr="Actualités & Annonces" data-ar="الأخبار والبلاغات">Actualités <span aria-hidden="true">&rarr;</span></a>
+        <a href="projets.html" class="mobile-link" data-fr="Projets communaux" data-ar="المشاريع التنموية">Projets <span aria-hidden="true">&rarr;</span></a>
+        <a href="associations-jeunesse.html" class="mobile-link" data-fr="Vie associative & Jeunesse" data-ar="الشباب والجمعيات">Jeunesse & Asso <span aria-hidden="true">&rarr;</span></a>
+        <a href="opportunites.html" class="mobile-link" data-fr="Opportunités locales & Ksour" data-ar="الفرص المحلية والتراث">Opportunités <span aria-hidden="true">&rarr;</span></a>
+        <a href="agenda.html" class="mobile-link" data-fr="Agenda communal" data-ar="جدول المواعيد">Agenda <span aria-hidden="true">&rarr;</span></a>
+        <a href="reclamations.html" class="mobile-link" data-fr="Réclamations citoyennes" data-ar="الشكاوى والمقترحات">Réclamations <span aria-hidden="true">&rarr;</span></a>
+        <a href="mentions-legales.html" class="mobile-link" data-fr="Mentions légales" data-ar="الإشعار القانوني">Mentions légales <span aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-wrapper">
+      <div class="hero-banner" style="padding: 3rem 2rem 3.5rem;">
+        <div class="hero-content">
+          <span class="badge-validation" style="margin-bottom: 1rem;" data-fr="Investissements & Développement Territorial" data-ar="الاستثمارات والتنمية المحلية">Investissements & Développement Territorial</span>
+          <h1 class="hero-title" data-fr="Projets et Chantiers Communaux" data-ar="مشاريع وبرامج التنمية البلدية">
+            Projets et Chantiers Communaux
+          </h1>
+          <p class="hero-subtitle" data-fr="Suivi de la réalisation des infrastructures, des espaces publics et de la transformation numérique de Tataouine Sud." data-ar="متابعة إنجاز مشاريع البنية التحتية، المساحات العمومية، والتحول الرقمي لبلدية تطاوين الجنوبية.">
+            Suivi de la réalisation des infrastructures, des espaces publics et de la transformation numérique de Tataouine Sud.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Filtres -->
+        <div class="filters-bar" role="toolbar" aria-label="Filtrer les projets">
+          <button type="button" class="filter-btn active" data-category="all" data-target=".project-item" data-fr="Tous les projets" data-ar="كافة المشاريع">Tous les projets</button>
+          <button type="button" class="filter-btn" data-category="energie" data-target=".project-item" data-fr="Énergie & Infrastructures" data-ar="البنية التحتية والطاقة">Énergie & Infrastructures</button>
+          <button type="button" class="filter-btn" data-category="environnement" data-target=".project-item" data-fr="Cadre de vie & Espaces verts" data-ar="المساحات الخضراء والبيئة">Cadre de vie</button>
+          <button type="button" class="filter-btn" data-category="digital" data-target=".project-item" data-fr="Transformation Digitale" data-ar="التحول الرقمي">Transformation Digitale</button>
+        </div>
+
+        <div class="card-grid">
+          <!-- Projet 1 : LED -->
+          <article class="card project-item" data-category="energie" id="proj-01">
+            <div class="card-img-wrapper">
+              <img src="assets/images/oasis_saharienne.jpg" alt="Axe routier de Tataouine Sud" class="card-img" loading="lazy">
+              <span class="card-badge badge-info" data-fr="Infrastructures" data-ar="بنية أساسية">Infrastructures</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge-validation">2025 &rarr; Fin 2026</span>
+                <span class="badge-validation" style="background:#dcfce7; color:#166534; border-color:#bbf7d0;">Statut : Validé</span>
+              </div>
+              <h2 class="card-title" data-fr="Modernisation de l'éclairage public communal (Technologie LED)" data-ar="تحديث شبكة التنوير العمومي بتقنية LED">
+                Modernisation de l'éclairage public communal (Technologie LED)
+              </h2>
+              <p class="card-text" data-fr="Remplacement progressif des lampadaires traditionnels par des luminaires LED solaires et basse consommation le long des axes majeurs." data-ar="الاستبدال التدريجي للأعمدة التقليدية بمصابيح LED شمسية واقتصادية على طول المحاور الأساسية.">
+                Remplacement progressif des lampadaires traditionnels par des luminaires LED solaires et basse consommation le long des axes majeurs.
+              </p>
+              
+              <div style="margin-bottom: 1rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">
+                  <span data-fr="Avancement des travaux" data-ar="نسبة تقدم الأشغال">Avancement des travaux</span>
+                  <span style="color: var(--color-accent-blue);">65%</span>
+                </div>
+                <div class="progress-bar-container" aria-label="Progression : 65%">
+                  <div class="progress-bar-fill" style="width: 65%;"></div>
+                </div>
+              </div>
+
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem;">
+                <div><strong>Zone géographique :</strong> Axes structurants et quartiers d'habitation prioritaires</div>
+                <div><strong>Partenaires :</strong> Commune de Tataouine Sud / Coopération internationale</div>
+                <div><strong>Budget estimé :</strong> <span class="badge-validation">[DONNÉE À VALIDER PAR LA COMMUNE]</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 2 : Parc -->
+          <article class="card project-item" data-category="environnement" id="proj-02">
+            <div class="card-img-wrapper">
+              <img src="assets/images/chenini_mosquee.jpg" alt="Parc et cadre de vie à Tataouine Sud" class="card-img" loading="lazy">
+              <span class="card-badge badge-amber" data-fr="Espaces Verts" data-ar="مساحات خضراء">Espaces Verts</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge-validation">2026 &rarr; 2027</span>
+                <span class="badge-validation" style="background:#fef3c7; color:#92400e; border-color:#fde68a;">À vérifier</span>
+              </div>
+              <h2 class="card-title" data-fr="Aménagement et verdissement du parc récréatif familial" data-ar="تهيئة وتشجير المنتزه العائلي والترفيهي">
+                Aménagement et verdissement du parc récréatif familial
+              </h2>
+              <p class="card-text" data-fr="Création d'espaces de repos ombragés, réfection de l'aire de jeux pour enfants et plantation d'arbres adaptés au climat aride." data-ar="إحداث فضاءات استراحة مظللة، تجديد منطقة ألعاب الأطفال وغراسة أشجار متأقلمة مع المناخ الجاف.">
+                Création d'espaces de repos ombragés, réfection de l'aire de jeux pour enfants et plantation d'arbres adaptés au climat aride.
+              </p>
+
+              <div style="margin-bottom: 1rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">
+                  <span data-fr="Avancement des travaux" data-ar="نسبة تقدم الأشغال">Avancement des travaux</span>
+                  <span style="color: var(--color-accent-blue);">25%</span>
+                </div>
+                <div class="progress-bar-container" aria-label="Progression : 25%">
+                  <div class="progress-bar-fill" style="width: 25%;"></div>
+                </div>
+              </div>
+
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem;">
+                <div><strong>Zone géographique :</strong> Quartier périphérique Sud</div>
+                <div><strong>Partenaires :</strong> Commune de Tataouine Sud / Fonds d'appui local</div>
+                <div><strong>Budget estimé :</strong> <span class="badge-validation">[DONNÉE À VALIDER PAR LA COMMUNE]</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 3 : Portail citoyen -->
+          <article class="card project-item" data-category="digital" id="proj-03">
+            <div class="card-img-wrapper">
+              <img src="assets/images/ksar_ouled_soltane.jpg" alt="Portail numérique citoyen" class="card-img" loading="lazy">
+              <span class="card-badge badge-green" data-fr="Digital" data-ar="رقمي">Digital</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge-validation">2026</span>
+                <span class="badge-validation" style="background:#dcfce7; color:#166534; border-color:#bbf7d0;">Statut : Validé</span>
+              </div>
+              <h2 class="card-title" data-fr="Mise en place du portail numérique et guichet citoyen connecté" data-ar="إرساء البوابة الرقمية وشباك المواطن الذكي">
+                Mise en place du portail numérique et guichet citoyen connecté
+              </h2>
+              <p class="card-text" data-fr="Conception collaborative d'un portail web citoyen responsive, bilingue, facilitant l'accès aux démarches et aux réclamations." data-ar="تصميم تشاركي لبوابة بلدية تفاعلية ثنائية اللغة تسهل الوصول للخدمات ومتابعة مقترحات المواطنين.">
+                Conception collaborative d'un portail web citoyen responsive, bilingue, facilitant l'accès aux démarches et aux réclamations.
+              </p>
+
+              <div style="margin-bottom: 1rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">
+                  <span data-fr="Avancement du projet" data-ar="نسبة تقدم المشروع">Avancement du projet</span>
+                  <span style="color: var(--color-accent-blue);">85%</span>
+                </div>
+                <div class="progress-bar-container" aria-label="Progression : 85%">
+                  <div class="progress-bar-fill" style="width: 85%;"></div>
+                </div>
+              </div>
+
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem;">
+                <div><strong>Zone géographique :</strong> Territoire communal global</div>
+                <div><strong>Partenaires :</strong> Commune de Tataouine Sud / PNUD Tunisie / Jeunesse locale</div>
+                <div><strong>Budget estimé :</strong> <span class="badge-validation">[DONNÉE À VALIDER PAR LA COMMUNE]</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-title">
+            <img src="assets/images/logo_commune.png" alt="Sceau officiel" class="footer-logo">
+            <div class="footer-brand-name">Commune de Tataouine Sud</div>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.9rem;">Transparence et suivi des investissements publics communaux.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Projets Phares</h3>
+          <ul class="footer-links">
+            <li><a href="#proj-01" class="footer-link">Éclairage public LED</a></li>
+            <li><a href="#proj-02" class="footer-link">Parc récréatif familial</a></li>
+            <li><a href="#proj-03" class="footer-link">Portail citoyen numérique</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Partenariats</h3>
+          <ul class="footer-links">
+            <li><a href="commune.html" class="footer-link">Vision territoriale</a></li>
+            <li><a href="opportunites.html" class="footer-link">Investir à Tataouine Sud</a></li>
+            <li><a href="mentions-legales.html" class="footer-link">Mentions légales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Direction Technique</h3>
+          <div class="footer-hours-box">
+            <div>Bureau des projets communaux</div>
+            <div>Boulevard de l'Environnement</div>
+            <div>Tél : <span class="badge-validation">+216 [À VALIDER]</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Commune de Tataouine Sud &mdash; Tous droits r&eacute;serv&eacute;s</div>`r`n    </div>`r`n  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+

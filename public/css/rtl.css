@@ -1,0 +1,40 @@
+﻿/* Support Bilingue Arabe & Affichage RTL */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+html[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', var(--font-family-arabic);
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .brand-title,
+html[dir="rtl"] .btn,
+html[dir="rtl"] .nav-link {
+  font-family: 'Cairo', var(--font-family-arabic);
+  letter-spacing: normal;
+}
+
+/* Inversion des icônes directionnelles en mode RTL */
+html[dir="rtl"] .icon-flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* Ajustements typographiques arabes */
+html[dir="rtl"] .hero-subtitle {
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+html[dir="rtl"] .service-desc,
+html[dir="rtl"] .card-text {
+  line-height: 1.7;
+}
+
+html[dir="rtl"] .footer-heading::after {
+  right: 0;
+  left: auto;
+}

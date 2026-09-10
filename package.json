@@ -1,0 +1,9 @@
+{
+  "name": "portail-tataouine-sud",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portail Numérique Communal de Tataouine Sud - Déploiement Vercel",
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

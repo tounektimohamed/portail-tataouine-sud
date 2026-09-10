@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda & Calendrier Municipal | Commune de Tataouine Sud (جدول المواعيد والتظاهرات)</title>
+  <meta name="description" content="Calendrier officiel des réunions citoyennes, consultations publiques, ateliers jeunesse et manifestations communales à Tataouine Sud.">
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-fr="Aller au contenu principal" data-ar="الانتقال إلى المحتوى الرئيسي">Aller au contenu principal</a>
+
+    <!-- En-tête / Navigation officielle épurée et 100% responsive -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-wrapper">
+        <img src="assets/images/logo_commune.png" alt="Armoiries de la Commune de Tataouine Sud" class="brand-logo">
+        <span class="brand-title" data-fr="Commune de Tataouine Sud" data-ar="بلدية تطاوين الجنوبية">Commune de Tataouine Sud</span>
+      </a>
+
+      <!-- Menu Navigation Desktop (Épuré & Non-encombrant) -->
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="demarches.html" class="nav-link" data-fr="Démarches" data-ar="الإجراءات">Démarches</a>
+        <a href="actualites.html" class="nav-link" data-fr="Actualités" data-ar="الأخبار">Actualités</a>
+        
+        <!-- Menu déroulant pour accéder à toutes les pages -->
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+            <span data-fr="Rubriques" data-ar="أقسام الموقع">Rubriques</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="index.html" class="dropdown-item" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+            <a href="commune.html" class="dropdown-item" data-fr="La commune" data-ar="البلدية">La commune</a>
+            <a href="projets.html" class="dropdown-item" data-fr="Projets" data-ar="المشاريع">Projets</a>
+            <a href="associations-jeunesse.html" class="dropdown-item" data-fr="Jeunesse & Asso" data-ar="الشباب والجمعيات">Jeunesse & Asso</a>
+            <a href="opportunites.html" class="dropdown-item" data-fr="Opportunités locales" data-ar="الفرص المحلية">Opportunités locales</a>
+            <a href="agenda.html" class="dropdown-item" data-fr="Agenda communal" data-ar="المواعيد والتظاهرات">Agenda communal</a>
+            <a href="reclamations.html" class="dropdown-item" data-fr="Réclamations" data-ar="الشكاوى والمقترحات">Réclamations</a>
+            <a href="mentions-legales.html" class="dropdown-item" data-fr="Mentions légales" data-ar="الإشعار القانوني">Mentions légales</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Actions : Langue, Urgences & Hamburger Mobile -->
+      <div class="nav-actions">
+        <button type="button" class="btn-lang" aria-label="Changer de langue vers l'arabe">
+          <span aria-hidden="true">🌐</span> <span class="lang-label">عربي</span>
+        </button>
+        <a href="contact.html" class="btn-urgent" data-fr="Urgences / Contact" data-ar="طوارئ / اتصل بنا">Urgences / Contact</a>
+        <button type="button" class="btn-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu de navigation">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tiroir mobile complet pour téléphones et tablettes -->
+      <nav class="mobile-nav-drawer" id="mobile-nav" aria-label="Navigation mobile">
+        <a href="contact.html" class="btn btn-amber" style="width: 100%; justify-content: center; margin-bottom: 0.5rem;" data-fr="Urgences / Contact" data-ar="طوارئ / اتصل بنا">
+          Urgences / Contact
+        </a>
+        <a href="index.html" class="mobile-link" data-fr="Accueil" data-ar="الرئيسية">Accueil <span aria-hidden="true">&rarr;</span></a>
+        <a href="commune.html" class="mobile-link" data-fr="La commune" data-ar="البلدية">La commune <span aria-hidden="true">&rarr;</span></a>
+        <a href="demarches.html" class="mobile-link" data-fr="Démarches administratives" data-ar="الإجراءات البلدية">Démarches <span aria-hidden="true">&rarr;</span></a>
+        <a href="actualites.html" class="mobile-link" data-fr="Actualités & Annonces" data-ar="الأخبار والبلاغات">Actualités <span aria-hidden="true">&rarr;</span></a>
+        <a href="projets.html" class="mobile-link" data-fr="Projets communaux" data-ar="المشاريع التنموية">Projets <span aria-hidden="true">&rarr;</span></a>
+        <a href="associations-jeunesse.html" class="mobile-link" data-fr="Vie associative & Jeunesse" data-ar="الشباب والجمعيات">Jeunesse & Asso <span aria-hidden="true">&rarr;</span></a>
+        <a href="opportunites.html" class="mobile-link" data-fr="Opportunités locales & Ksour" data-ar="الفرص المحلية والتراث">Opportunités <span aria-hidden="true">&rarr;</span></a>
+        <a href="agenda.html" class="mobile-link" data-fr="Agenda communal" data-ar="جدول المواعيد">Agenda <span aria-hidden="true">&rarr;</span></a>
+        <a href="reclamations.html" class="mobile-link" data-fr="Réclamations citoyennes" data-ar="الشكاوى والمقترحات">Réclamations <span aria-hidden="true">&rarr;</span></a>
+        <a href="mentions-legales.html" class="mobile-link" data-fr="Mentions légales" data-ar="الإشعار القانوني">Mentions légales <span aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-wrapper">
+      <div class="hero-banner" style="padding: 3rem 2rem 3.5rem;">
+        <div class="hero-content">
+          <span class="badge-validation" style="margin-bottom: 1rem;" data-fr="Participation & Rencontres Publiques" data-ar="المواعيد واللقاءات العمومية">Participation & Rencontres Publiques</span>
+          <h1 class="hero-title" data-fr="Agenda & Événements Communaux" data-ar="جدول المواعيد والتظاهرات البلدية">
+            Agenda & Événements Communaux
+          </h1>
+          <p class="hero-subtitle" data-fr="Retrouvez les dates des séances du conseil, des réunions de quartier pour le budget participatif et des ateliers citoyens." data-ar="مواعيد جلسات المجلس البلدي، لقاءات الميزانية التشاركية، والورشات التكوينية بالمنطقة.">
+            Retrouvez les dates des séances du conseil, des réunions de quartier pour le budget participatif et des ateliers citoyens.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reunions">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-fr="Prochaines Échéances Officielles" data-ar="المواعيد الرسمية القادمة">Prochaines Échéances Officielles</h2>
+          <p data-fr="Événements programmés au second semestre 2026" data-ar="الأنشطة المبرمجة للفترة القادمة من سنة 2026">
+            Événements programmés au second semestre 2026
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 900px; margin-inline: auto;">
+          
+          <!-- Événement 1 -->
+          <div class="card" style="padding: 1.75rem; border-inline-start: 6px solid var(--color-accent-blue);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <span class="badge-validation" style="font-size: 0.85rem; padding: 0.35rem 0.75rem;">15 Octobre 2026</span>
+                <span class="badge-validation" style="background:#dcfce7; color:#166534; border-color:#bbf7d0;">Participation Citoyenne</span>
+              </div>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); font-weight: 600;">Salle des Réunions - 10h00</div>
+            </div>
+            <h3 style="color: var(--color-primary); margin-block: 0.75rem;" data-fr="Réunion de concertation : Budget participatif 2027" data-ar="جلسة تشاركية: الميزانية التشاركية لسنة 2027">
+              Réunion de concertation : Budget participatif 2027
+            </h3>
+            <p style="margin-bottom: 1rem;" data-fr="Séance plénière d'ouverture de la consultation citoyenne. Présentation des enveloppes d'investissement allouées aux imadas de Tataouine Sud et recueil des propositions citoyennes." data-ar="جلسة عامة افتتاحية للاستشارة المواطنية. عرض الاعتمادات المخصصة لعمادات تطاوين الجنوبية وتجميع مقترحات المتساكنين.">
+              Séance plénière d'ouverture de la consultation citoyenne. Présentation des enveloppes d'investissement allouées aux imadas de Tataouine Sud et recueil des propositions citoyennes.
+            </p>
+            <div style="font-size: 0.85rem; color: var(--color-text-muted);">
+              <strong>Public concerné :</strong> Tous les habitants, délégués de quartier et associations locales.
+            </div>
+          </div>
+
+          <!-- Événement 2 -->
+          <div class="card" style="padding: 1.75rem; border-inline-start: 6px solid var(--color-accent-green);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <span class="badge-validation" style="font-size: 0.85rem; padding: 0.35rem 0.75rem;">05 Novembre 2026</span>
+                <span class="badge-validation" style="background:#eaf5ee; color:#166534; border-color:#bbf7d0;">Éco-Citoyenneté</span>
+              </div>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); font-weight: 600;">Départ Arrondissement Maztouria - 08h30</div>
+            </div>
+            <h3 style="color: var(--color-primary); margin-block: 0.75rem;" data-fr="Journée collective de propreté et d'embellissement des quartiers" data-ar="اليوم الميداني التشاركي لنظافة وتجميل الأحياء">
+              Journée collective de propreté et d'embellissement des quartiers
+            </h3>
+            <p style="margin-bottom: 1rem;" data-fr="Opération conjointe entre la brigade municipale de propreté et les comités associatifs. Nettoyage des abords des voies publiques, désherbage et distribution de bacs de tri." data-ar="عملية مشتركة بين الفرق البلدية للنظافة ولجان الأحياء. تنظيف حواشي الطرقات وتوزيع حاويات الفرز.">
+              Opération conjointe entre la brigade municipale de propreté et les comités associatifs. Nettoyage des abords des voies publiques, désherbage et distribution de bacs de tri.
+            </p>
+            <div style="font-size: 0.85rem; color: var(--color-text-muted);">
+              <strong>Lieu :</strong> Secteurs Maztouria et El Ghorghar. Matériel fourni sur place par la commune.
+            </div>
+          </div>
+
+          <!-- Événement 3 -->
+          <div class="card" style="padding: 1.75rem; border-inline-start: 6px solid var(--color-accent-amber);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <span class="badge-validation" style="font-size: 0.85rem; padding: 0.35rem 0.75rem;">02 Décembre 2026</span>
+                <span class="badge-validation" style="background:#fef3c7; color:#92400e; border-color:#fde68a;">Économie & Formation</span>
+              </div>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); font-weight: 600;">Maison des Jeunes - 09h30</div>
+            </div>
+            <h3 style="color: var(--color-primary); margin-block: 0.75rem;" data-fr="Atelier pratique : Valorisation du terroir et artisanat oasien" data-ar="ورشة تدريبية: تثمين المنتجات المحلية والصناعات التقليدية">
+              Atelier pratique : Valorisation du terroir et artisanat oasien
+            </h3>
+            <p style="margin-bottom: 1rem;" data-fr="Session de renforcement des compétences animée par des experts en packaging, labellisation de terroir et commerce électronique au profit des artisanes de Tataouine Sud." data-ar="دورة تدريبية موجهة للحرفيات والشباب في مجالات التعبئة، شهادات الجودة، والتسويق الرقمي للمنتجات التقليدية.">
+              Session de renforcement des compétences animée par des experts en packaging, labellisation de terroir et commerce électronique au profit des artisanes de Tataouine Sud.
+            </p>
+            <div style="font-size: 0.85rem; color: var(--color-text-muted);">
+              <strong>Inscriptions :</strong> Auprès du guichet Espace Jeunes ou par email : <span class="badge-validation">[EMAIL À VALIDER]</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-title">
+            <img src="assets/images/logo_commune.png" alt="Sceau officiel" class="footer-logo">
+            <div class="footer-brand-name">Commune de Tataouine Sud</div>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.9rem;">Démocratie locale et calendrier des événements publics.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Événements</h3>
+          <ul class="footer-links">
+            <li><a href="#reunions" class="footer-link">Budget participatif</a></li>
+            <li><a href="#reunions" class="footer-link">Campagne environnement</a></li>
+            <li><a href="#reunions" class="footer-link">Ateliers jeunesse</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Services</h3>
+          <ul class="footer-links">
+            <li><a href="demarches.html" class="footer-link">Démarches administratives</a></li>
+            <li><a href="projets.html" class="footer-link">Projets communaux</a></li>
+            <li><a href="mentions-legales.html" class="footer-link">Mentions légales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Contact Direct</h3>
+          <div class="footer-hours-box">
+            <div>Bureau de la communication municipale</div>
+            <div>Hôtel de Ville, Boulevard de l'Environnement</div>
+            <div>Tél : <span class="badge-validation">+216 [À VALIDER]</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Commune de Tataouine Sud &mdash; Tous droits r&eacute;serv&eacute;s</div>`r`n    </div>`r`n  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
