@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initAccordions();
   initActiveNavLink();
   initFilters();
+  initCitoyenLinks();
 });
 
 /* =========================================
@@ -170,7 +171,29 @@ function initActiveNavLink() {
 }
 
 /* =========================================
-   5. FILTRAGE DYNAMIQUE
+   6. LIEN ESPACE CITOYEN : si une session existe,
+      rediriger les boutons « Espace Citoyen » vers le tableau de bord
+   ========================================= */
+function initCitoyenLinks() {
+  const links = document.querySelectorAll('.btn-espace, [data-citoyen-link]');
+  if (!links.length) return;
+
+  fetch('/api/citoyen/session', {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    credentials: 'same-origin'
+  }).then(res => res.json()).then(data => {
+    if (!data || !data.success) return;
+    links.forEach(link => {
+      const href = link.getAttribute('href') || '';
+      link.setAttribute('href', '/espace-citoyen');
+      link.removeAttribute('data-citoyen-link');
+    });
+  }).catch(() => { /* non connecté, liens inchangés */ });
+}
+
+/* =========================================
+   7. FILTRAGE DYNAMIQUE
    ========================================= */
 function initFilters() {
   const filterBtns = document.querySelectorAll(".filter-btn");

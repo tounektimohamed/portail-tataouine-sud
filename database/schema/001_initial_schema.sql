@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS reclamations (
     id TEXT PRIMARY KEY,                       -- Identifiant unique UUID v4 généré côté serveur
     form_type TEXT NOT NULL DEFAULT 'reclamation', -- Type de formulaire pour traçabilité et extensibilité
     reference TEXT NOT NULL UNIQUE,            -- Référence publique officielle (ex: TAT-2026-REC-1042)
+    citizen_id TEXT,                           -- Identifiant du citoyen connecté (NULL = requête invitée)
     type_demande TEXT NOT NULL,                -- Catégorie (voirie, eclairage, proprete, espaces-verts, suggestion, autre)
     quartier TEXT NOT NULL,                    -- Arrondissement / Imada (ville-sud, el-ghorghar, maztouria, rogba, bir-lahmar-sud)
     adresse_incident TEXT,                     -- Localisation précise ou point de repère
@@ -30,6 +31,12 @@ CREATE INDEX IF NOT EXISTS idx_reclamations_type_demande ON reclamations(type_de
 CREATE INDEX IF NOT EXISTS idx_reclamations_quartier ON reclamations(quartier);
 CREATE INDEX IF NOT EXISTS idx_reclamations_created_at ON reclamations(created_at);
 CREATE INDEX IF NOT EXISTS idx_reclamations_is_archived ON reclamations(is_archived);
+CREATE INDEX IF NOT EXISTS idx_reclamations_citizen_id ON reclamations(citizen_id);
+
+-- 1b. Migration contrôlée pour bases existantes : ajout citizen_id en douceur
+-- (exécuté si la colonne n'existe pas déjà - SQLite ALTER TABLE est n° 2)
+-- Dans SQLite, l'ajout doit se faire via "ALTER TABLE ADD COLUMN" :
+-- Ligne traitée par server/models/migrations/add_citizen_id.js
 
 -- 2. Table des comptes d'administration municipale
 CREATE TABLE IF NOT EXISTS admin_users (
@@ -77,3 +84,57 @@ CREATE TABLE IF NOT EXISTS admin_audit_logs (
 CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_user_id ON admin_audit_logs(user_id);
 CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_action ON admin_audit_logs(action);
 CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_created_at ON admin_audit_logs(created_at);
+
+-- ====================================================================
+-- 5. Tables citoyens - Espace personnel
+-- ====================================================================
+
+-- 5.1 Comptes citoyens
+CREATE TABLE IF NOT EXISTS citizens (
+    id TEXT PRIMARY KEY,                       -- Identifiant interne non prédictible (UUID v4)
+    first_name TEXT NOT NULL,                  -- Prénom
+    last_name TEXT NOT NULL,                   -- Nom
+    email TEXT NOT NULL UNIQUE,                -- Adresse électronique normalisée et unique
+    phone TEXT,                                -- Téléphone facultatif
+    password_hash TEXT NOT NULL,               -- Hachage scrypt (jamais de mot de passe en clair)
+    salt TEXT NOT NULL,                        -- Sel cryptographique aléatoire de 16 octets
+    preferred_language TEXT NOT NULL DEFAULT 'fr' CHECK(preferred_language IN ('fr','ar')),
+    account_status TEXT NOT NULL DEFAULT 'active' CHECK(account_status IN ('active','suspended','pending')),
+    email_verified INTEGER NOT NULL DEFAULT 0, -- 0 = non vérifié (aucun service email dans la démonstration)
+    created_at TEXT NOT NULL,                  -- Date de création générée côté serveur
+    updated_at TEXT NOT NULL,                  -- Date de dernière modification
+    last_login_at TEXT,                        -- Date de dernière connexion
+    failed_login_count INTEGER NOT NULL DEFAULT 0, -- Nombre d'échecs de connexion
+    locked_until TEXT                          -- Verrouillage temporaire (anti-force brute)
+);
+
+CREATE INDEX IF NOT EXISTS idx_citizens_email ON citizens(email);
+
+-- 5.2 Sessions citoyennes sécurisées (Cookies HttpOnly)
+CREATE TABLE IF NOT EXISTS citizen_sessions (
+    session_token TEXT PRIMARY KEY,            -- Jeton de session opaque (32 octets hex)
+    citizen_id TEXT NOT NULL REFERENCES citizens(id) ON DELETE CASCADE,
+    expires_at TEXT NOT NULL,                  -- Expiration (4 heures)
+    created_at TEXT NOT NULL,                  -- Date de création
+    ip_address TEXT,                           -- Adresse IP du client
+    user_agent TEXT                            -- User-Agent client
+);
+
+CREATE INDEX IF NOT EXISTS idx_citizen_sessions_citizen_id ON citizen_sessions(citizen_id);
+CREATE INDEX IF NOT EXISTS idx_citizen_sessions_expires_at ON citizen_sessions(expires_at);
+
+-- 5.3 Jetons de réinitialisation de mot de passe (usage unique)
+CREATE TABLE IF NOT EXISTS password_reset_tokens (
+    token TEXT PRIMARY KEY,                    -- Jeton aléatoire sécurisé (32 octets hex)
+    citizen_id TEXT NOT NULL REFERENCES citizens(id) ON DELETE CASCADE,
+    expires_at TEXT NOT NULL,                  -- Date d'expiration (30 minutes)
+    used INTEGER NOT NULL DEFAULT 0,           -- 0 = non utilisé, 1 = utilisé
+    created_at TEXT NOT NULL                   -- Date de création
+);
+
+CREATE INDEX IF NOT EXISTS idx_password_reset_tokens_citizen_id ON password_reset_tokens(citizen_id);
+
+-- ====================================================================
+-- 6. INSERT / UPDATE de migration : les requêtes existantes restent intactes.
+-- Aucune association automatique d'une requête historique à un citoyen.
+-- ====================================================================

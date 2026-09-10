@@ -5,6 +5,7 @@
 
 const { handleReclamationRoutes } = require('./reclamation.routes');
 const { handleAdminRoutes } = require('./admin.routes');
+const { handleCitizenRoutes } = require('./citizen.routes');
 
 async function routeApi(req, res, pathname, query, body) {
   // Routes d'administration sécurisée
@@ -12,6 +13,10 @@ async function routeApi(req, res, pathname, query, body) {
     const adminHandled = await handleAdminRoutes(req, res, pathname, query, body);
     if (adminHandled) return true;
   }
+
+  // Routes citoyennes (inscription, connexion, espace personnel)
+  const citizenHandled = await handleCitizenRoutes(req, res, pathname, query, body);
+  if (citizenHandled) return true;
 
   // Routes publiques des réclamations citoyennes
   const handled = await handleReclamationRoutes(req, res, pathname, body);

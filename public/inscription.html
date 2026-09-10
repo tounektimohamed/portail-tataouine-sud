@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer mon espace citoyen | Commune de Tataouine Sud (إنشاء فضاء المواطن)</title>
+  <meta name="description" content="Créez votre espace citoyen sur le portail de la commune de Tataouine Sud pour suivre vos demandes en ligne.">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-fr="Aller au contenu principal" data-ar="الانتقال إلى المحتوى الرئيسي">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-wrapper">
+        <img src="assets/images/logo_commune.png" alt="Armoiries de la Commune de Tataouine Sud" class="brand-logo">
+        <span class="brand-title" data-fr="Commune de Tataouine Sud" data-ar="بلدية تطاوين الجنوبية">Commune de Tataouine Sud</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="demarches.html" class="nav-link" data-fr="Démarches" data-ar="الإجراءات">Démarches</a>
+        <a href="actualites.html" class="nav-link" data-fr="Actualités" data-ar="الأخبار">Actualités</a>
+
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+            <span data-fr="Rubriques" data-ar="أقسام الموقع">Rubriques</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="index.html" class="dropdown-item" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+            <a href="commune.html" class="dropdown-item" data-fr="La commune" data-ar="البلدية">La commune</a>
+            <a href="projets.html" class="dropdown-item" data-fr="Projets" data-ar="المشاريع">Projets</a>
+            <a href="associations-jeunesse.html" class="dropdown-item" data-fr="Jeunesse & Asso" data-ar="الشباب والجمعيات">Jeunesse & Asso</a>
+            <a href="opportunites.html" class="dropdown-item" data-fr="Opportunités locales" data-ar="الفرص المحلية">Opportunités locales</a>
+            <a href="agenda.html" class="dropdown-item" data-fr="Agenda communal" data-ar="المواعيد والتظاهرات">Agenda communal</a>
+            <a href="reclamations.html" class="dropdown-item" data-fr="Réclamations" data-ar="الشكاوى والمقترحات">Réclamations</a>
+            <a href="mentions-legales.html" class="dropdown-item" data-fr="Mentions légales" data-ar="الإشعار القانوني">Mentions légales</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-lang" aria-label="Changer de langue vers l'arabe">
+          <span aria-hidden="true">🌐</span> <span class="lang-label">عربي</span>
+        </button>
+        <a href="connexion.html" class="btn-espace" data-fr="Espace Citoyen" data-ar="فضاء المواطن">Espace Citoyen</a>
+        <a href="contact.html" class="btn-urgent" data-fr="Urgences / Contact" data-ar="طوارئ / اتصل بنا">Urgences / Contact</a>
+        <button type="button" class="btn-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu de navigation">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav-drawer" id="mobile-nav" aria-label="Navigation mobile">
+        <a href="connexion.html" class="btn btn-primary" style="width: 100%; justify-content: center; margin-bottom: 0.5rem;" data-fr="Espace Citoyen" data-ar="فضاء المواطن">
+          Espace Citoyen
+        </a>
+        <a href="contact.html" class="btn btn-amber" style="width: 100%; justify-content: center; margin-bottom: 0.5rem;" data-fr="Urgences / Contact" data-ar="طوارئ / اتصل بنا">
+          Urgences / Contact
+        </a>
+        <a href="index.html" class="mobile-link" data-fr="Accueil" data-ar="الرئيسية">Accueil <span aria-hidden="true">&rarr;</span></a>
+        <a href="commune.html" class="mobile-link" data-fr="La commune" data-ar="البلدية">La commune <span aria-hidden="true">&rarr;</span></a>
+        <a href="demarches.html" class="mobile-link" data-fr="Démarches administratives" data-ar="الإجراءات البلدية">Démarches <span aria-hidden="true">&rarr;</span></a>
+        <a href="actualites.html" class="mobile-link" data-fr="Actualités & Annonces" data-ar="الأخبار والبلاغات">Actualités <span aria-hidden="true">&rarr;</span></a>
+        <a href="projets.html" class="mobile-link" data-fr="Projets communaux" data-ar="المشاريع التنموية">Projets <span aria-hidden="true">&rarr;</span></a>
+        <a href="associations-jeunesse.html" class="mobile-link" data-fr="Vie associative & Jeunesse" data-ar="الشباب والجمعيات">Jeunesse & Asso <span aria-hidden="true">&rarr;</span></a>
+        <a href="opportunites.html" class="mobile-link" data-fr="Opportunités locales & Ksour" data-ar="الفرص المحلية والتراث">Opportunités <span aria-hidden="true">&rarr;</span></a>
+        <a href="agenda.html" class="mobile-link" data-fr="Agenda communal" data-ar="جدول المواعيد">Agenda <span aria-hidden="true">&rarr;</span></a>
+        <a href="reclamations.html" class="mobile-link" data-fr="Réclamations citoyennes" data-ar="الشكاوى والمقترحات">Réclamations <span aria-hidden="true">&rarr;</span></a>
+        <a href="mentions-legales.html" class="mobile-link" data-fr="Mentions légales" data-ar="الإشعار القانوني">Mentions légales <span aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-wrapper">
+      <div class="hero-banner" style="padding: 3rem 2rem 3.5rem;">
+        <div class="hero-content">
+          <span class="badge-validation" style="margin-bottom: 1rem;" data-fr="Espace Citoyen Sécurisé" data-ar="فضاء مواطن آمن">Espace Citoyen Sécurisé</span>
+          <h1 class="hero-title" data-fr="Créer mon espace citoyen" data-ar="إنشاء حساب مواطن">Créer mon espace citoyen</h1>
+          <p class="hero-subtitle" data-fr="Un seul compte pour suivre vos demandes et signalements déposés auprès de la commune de Tataouine Sud." data-ar="حساب واحد لمتابعة مطالبكم وإشعاراتكم لدى بلدية تطاوين الجنوبية.">
+            Un seul compte pour suivre vos demandes et signalements déposés auprès de la commune de Tataouine Sud.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="form-card" style="max-width: 860px;">
+          <form id="inscriptionForm" novalidate aria-label="Formulaire de création du compte citoyen">
+
+            <div class="form-alert alert-info" role="note">
+              <span aria-hidden="true">🔐</span>
+              <div>
+                <strong data-fr="Protection de vos données :" data-ar="حماية معطياتكم:">Protection de vos données :</strong>
+                <span data-fr="Votre mot de passe est chiffré (hachage scrypt) et n'est jamais stocké en clair. Vos requêtes restent accessibles uniquement depuis votre compte." data-ar="كلمة السر مشفرة ولا تُحفظ أبدا بشكل نصي. طلباتكم متاحة فقط عبر حسابكم.">
+                  Votre mot de passe est chiffré (hachage scrypt) et n'est jamais stocké en clair. Vos requêtes restent accessibles uniquement depuis votre compte.
+                </span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="first_name" class="form-label">
+                <span data-fr="Prénom" data-ar="الاسم الأول">Prénom</span>
+                <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input type="text" id="first_name" name="first_name" class="form-control" required aria-required="true" autocomplete="given-name"
+                     placeholder="Ex : Ahmed" data-fr="Ex : Ahmed" data-ar="مثال: أحمد">
+            </div>
+
+            <div class="form-group">
+              <label for="last_name" class="form-label">
+                <span data-fr="Nom" data-ar="اللقب">Nom</span>
+                <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input type="text" id="last_name" name="last_name" class="form-control" required aria-required="true" autocomplete="family-name"
+                     placeholder="Ex : Ben Salah" data-fr="Ex : Ben Salah" data-ar="مثال: بن صالح">
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">
+                <span data-fr="Adresse électronique" data-ar="البريد الإلكتروني">Adresse électronique</span>
+                <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input type="email" id="email" name="email" class="form-control" required aria-required="true" autocomplete="email"
+                     placeholder="exemple@domaine.tn">
+              <div class="form-hint" data-fr="Utilisée pour votre connexion et la réception des notifications relatives à vos demandes." data-ar="يُستعمل لتسجيل الدخول واستقبال إشعارات مطالبكم.">
+                Utilisée pour votre connexion et la réception des notifications relatives à vos demandes.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone" class="form-label">
+                <span data-fr="Téléphone (facultatif)" data-ar="الهاتف (اختياري)">Téléphone (facultatif)</span>
+              </label>
+              <input type="text" id="phone" name="phone" class="form-control" autocomplete="tel"
+                     placeholder="+216 00 000 000">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="password" class="form-label">
+                  <span data-fr="Mot de passe" data-ar="كلمة السر">Mot de passe</span>
+                  <span class="required" aria-hidden="true">*</span>
+                </label>
+                <input type="password" id="password" name="password" class="form-control" required aria-required="true" autocomplete="new-password"
+                       aria-describedby="pwd-hint">
+              </div>
+              <div class="form-group">
+                <label for="password_confirm" class="form-label">
+                  <span data-fr="Confirmer le mot de passe" data-ar="تأكيد كلمة السر">Confirmer le mot de passe</span>
+                  <span class="required" aria-hidden="true">*</span>
+                </label>
+                <input type="password" id="password_confirm" name="password_confirm" class="form-control" required aria-required="true" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="form-hint" id="pwd-hint" style="margin-top: -0.8rem;" data-fr="Au moins 8 caractères, avec une majuscule, une minuscule et un chiffre (max 128)." data-ar="8 أحرف على الأقل، تتضمن حرفا كبيرا وحرفا صغيرا ورقما (بحد أقصى 128).">
+              Au moins 8 caractères, avec une majuscule, une minuscule et un chiffre (max 128).
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" id="lang-label">
+                <span data-fr="Langue d'affichage souhaitée" data-ar="لغة الواجهة المفضلة">Langue d'affichage souhaitée</span>
+              </label>
+              <select id="preferred_language" name="preferred_language" class="form-control" aria-labelledby="lang-label">
+                <option value="fr" data-fr="Français" data-ar="الفرنسية">Français</option>
+                <option value="ar" data-fr="Arabe" data-ar="العربية">Arabe</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <input type="checkbox" id="accept_terms" name="accept_terms" required aria-required="true" style="margin-top: 0.3rem; width: 18px; height: 18px;">
+              <label for="accept_terms" style="font-size: 0.88rem; color: var(--color-text-muted);">
+                <span data-fr="J'accepte les conditions d'utilisation du portail et des services en ligne de la commune de Tataouine Sud." data-ar="أوافق على شروط استعمال البوابة والخدمات عن بعد لبلدية تطاوين الجنوبية.">
+                  J'accepte les conditions d'utilisation du portail et des services en ligne de la commune de Tataouine Sud.
+                </span>
+                <span class="required" aria-hidden="true">*</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <input type="checkbox" id="rgpd_consent" name="rgpd_consent" required aria-required="true" style="margin-top: 0.3rem; width: 18px; height: 18px;">
+              <label for="rgpd_consent" style="font-size: 0.88rem; color: var(--color-text-muted);">
+                <span data-fr="Je consens au traitement de mes données personnelles par les services communaux, conformément à la Loi n° 2004-63 relative à la protection des données personnelles." data-ar="أوافق على معالجة معطياتي الشخصية من قبل المصالح البلدية، طبقا للقانون عدد 63 لسنة 2004 المتعلق بحماية المعطيات الشخصية.">
+                  Je consens au traitement de mes données personnelles par les services communaux, conformément à la Loi n° 2004-63 relative à la protection des données personnelles.
+                </span>
+                <span class="required" aria-hidden="true">*</span>
+                <span style="display: block; margin-top: 0.25rem; font-size: 0.8rem;">
+                  <a href="mentions-legales.html" target="_blank" rel="noopener" style="color: var(--color-primary); text-decoration: underline;" data-fr="Consulter la politique de protection des données (Loi n° 2004-63)" data-ar="الاطلاع على سياسة حماية المعطيات الشخصية (قانون عدد 63 لسنة 2004)">
+                    Consulter la politique de protection des données (Loi n° 2004-63)
+                  </a>
+                </span>
+              </label>
+            </div>
+
+            <div style="margin-top: 2rem;">
+              <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.05rem;" data-fr="Créer mon espace citoyen &rarr;" data-ar="إنشاء فضاء المواطن &larr;">
+                Créer mon espace citoyen &rarr;
+              </button>
+            </div>
+
+            <p style="text-align: center; margin-top: 1.25rem; font-size: 0.9rem;" data-fr="Déjà inscrit ?" data-ar="لديك حساب بالفعل؟">
+              Déjà inscrit ?
+              <a href="connexion.html" style="color: var(--color-primary); font-weight: 600;" data-fr="Se connecter" data-ar="تسجيل الدخول">Se connecter</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-title">
+            <img src="assets/images/logo_commune.png" alt="Sceau officiel" class="footer-logo">
+            <div class="footer-brand-name">Commune de Tataouine Sud</div>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.9rem;">Espace citoyen sécurisé du portail municipal.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Espace Citoyen</h3>
+          <ul class="footer-links">
+            <li><a href="inscription.html" class="footer-link">Créer un compte</a></li>
+            <li><a href="connexion.html" class="footer-link">Se connecter</a></li>
+            <li><a href="reclamations.html" class="footer-link">Signaler un incident</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Transparence</h3>
+          <ul class="footer-links">
+            <li><a href="mentions-legales.html" class="footer-link">Protection des données privées</a></li>
+            <li><a href="commune.html" class="footer-link">Compétences du conseil</a></li>
+            <li><a href="contact.html" class="footer-link">Coordonnées de l'Hôtel de Ville</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Permanence</h3>
+          <div class="footer-hours-box">
+            <div>Protection Civile : <strong>198</strong></div>
+            <div>Police Municipale : <strong>197</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Commune de Tataouine Sud &mdash; Tous droits r&eacute;serv&eacute;s</div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/citoyen.js"></script>
+  <script src="js/auth-pages.js"></script>
+</body>
+</html>

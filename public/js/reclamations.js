@@ -117,6 +117,31 @@ document.addEventListener("DOMContentLoaded", () => {
         if (receiptCategory) receiptCategory.textContent = typeSelect.options[typeSelect.selectedIndex].text;
         if (receiptDate) receiptDate.textContent = formattedDate;
 
+        // Si le citoyen est connecté, sa requête est rattachée à son espace
+        if (data.linkedToAccount && resultContainer) {
+          const linkBox = document.createElement("div");
+          linkBox.className = "form-alert alert-info";
+          linkBox.setAttribute("role", "status");
+          linkBox.style.marginTop = "1rem";
+          const link = data.espaceUrl && data.espaceUrl.startsWith("/")
+            ? `<a href="${data.espaceUrl}" style="color:var(--color-primary);font-weight:700;text-decoration:underline;">${isArabic ? "مراجعة الحالة" : "Suivre cette requête"}</a>`
+            : "";
+          linkBox.innerHTML = `<span aria-hidden="true">🔗</span><div><strong>${isArabic ? "ربطت بملفكم الشخصي" : "Requête rattachée à votre compte"}</strong> — ${link || (isArabic ? "تابعوها من فضاء المواطن." : "suivez-la depuis votre espace citoyen.")}</div>`;
+          resultContainer.appendChild(linkBox);
+        } else if (!data.linkedToAccount && resultContainer) {
+          const inviteBox = document.createElement("div");
+          inviteBox.className = "form-alert alert-info";
+          inviteBox.setAttribute("role", "status");
+          inviteBox.style.marginTop = "1rem";
+inviteBox.innerHTML =
+            `<span aria-hidden="true">👤</span><div>` +
+            (isArabic
+              ? "<strong>سجلوا الدخول</strong> لربط إشعاركم ومتابعته من فضاء المواطن.&nbsp;<a href='/connexion' style='color:var(--color-primary);font-weight:700;text-decoration:underline;'>تسجيل الدخول</a>"
+              : "<strong>Astuce :</strong> connectez-vous pour rattacher ce signalement à votre compte et le suivre en ligne.&nbsp;<a href='/connexion' style='color:var(--color-primary);font-weight:700;text-decoration:underline;'>Se connecter</a>") +
+            `</div>`;
+          resultContainer.appendChild(inviteBox);
+        }
+
         // Masquage du formulaire et affichage du récépissé accessible
         form.style.display = "none";
         if (resultContainer) {

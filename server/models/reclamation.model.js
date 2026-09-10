@@ -23,6 +23,7 @@ const ReclamationModel = {
         id,
         form_type,
         reference,
+        citizen_id,
         type_demande,
         quartier,
         adresse_incident,
@@ -34,13 +35,14 @@ const ReclamationModel = {
         created_at,
         updated_at,
         is_archived
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
     `);
 
     stmt.run(
       id,
       data.form_type || 'reclamation',
       reference,
+      data.citizenId || null,
       data.typeDemande,
       data.quartier,
       data.adresseIncident || null,
@@ -162,6 +164,56 @@ const ReclamationModel = {
     const byCategory = db.prepare('SELECT type_demande, COUNT(*) as count FROM reclamations GROUP BY type_demande').all();
 
     return { total, active, archived, byStatus, byCategory };
+  },
+
+  // ===================================================================
+  // ESPACE CITOYEN - requêtes appartenant au citoyen connecté
+  // ===================================================================
+
+  /**
+   * Liste les requêtes du citoyen, avec filtre de statut.
+   * NE PEUT JAMAIS être exécutée avec un citizen_id fourni par le client.
+   */
+  listByCitizen(citizenId, { status = null, limit = 50, offset = 0 } = {}) {
+    const db = getDatabase();
+    let query = 'SELECT * FROM reclamations WHERE citizen_id = ? AND is_archived = 0';
+    const params = [citizenId];
+
+    if (status && status !== 'toutes') {
+      query += ' AND status = ?';
+      params.push(status);
+    }
+
+    query += ' ORDER BY created_at DESC LIMIT ? OFFSET ?';
+    params.push(limit, offset);
+
+    return db.prepare(query).all(...params);
+  },
+
+  /**
+   * Compteurs par statut pour le tableau de bord (uniquement pour ce citoyen).
+   */
+  countByStatusForCitizen(citizenId) {
+    const db = getDatabase();
+    const rows = db.prepare(
+      'SELECT status, COUNT(*) as count FROM reclamations WHERE citizen_id = ? AND is_archived = 0 GROUP BY status'
+    ).all(citizenId);
+    const counts = {};
+    for (const r of rows) counts[r.status] = r.count;
+    counts.total = rows.reduce((s, r) => s + r.count, 0);
+    return counts;
+  },
+
+  /**
+   * Détail d'une requête : retournée UNIQUEMENT si le citizen_id correspond.
+   * Vérification de propriété côté serveur - jamais de filtrage frontend seul.
+   */
+  findForCitizen(citizenId, referenceOrId) {
+    const db = getDatabase();
+    const stmt = db.prepare(
+      'SELECT * FROM reclamations WHERE (reference = ? OR id = ?) AND citizen_id = ? AND is_archived = 0'
+    );
+    return stmt.get(referenceOrId, referenceOrId, citizenId);
   }
 };
 

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/">
+  <title>Mon espace citoyen | Commune de Tataouine Sud (فضاء المواطن)</title>
+  <meta name="description" content="Tableau de bord de votre espace citoyen : suivi de vos demandes et données personnelles.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/rtl.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-fr="Aller au contenu principal" data-ar="الانتقال إلى المحتوى الرئيسي">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-wrapper">
+        <img src="/assets/images/logo_commune.png" alt="Armoiries de la Commune de Tataouine Sud" class="brand-logo">
+        <span class="brand-title" data-fr="Commune de Tataouine Sud" data-ar="بلدية تطاوين الجنوبية">Commune de Tataouine Sud</span>
+      </a>
+
+      <nav class="nav-desktop" id="citoyenNav" aria-label="Navigation espace citoyen">
+        <a href="/espace-citoyen" class="nav-link active" data-fr="Tableau de bord" data-ar="لوحة القيادة">Tableau de bord</a>
+        <a href="/espace-citoyen/requetes" class="nav-link" data-fr="Mes requêtes" data-ar="مطالبي">Mes requêtes</a>
+        <a href="/espace-citoyen/profil" class="nav-link" data-fr="Mon profil" data-ar="ملفي الشخصي">Mon profil</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-lang" aria-label="Changer de langue vers l'arabe">
+          <span aria-hidden="true">🌐</span> <span class="lang-label">عربي</span>
+        </button>
+        <button type="button" id="btnLogout" class="btn-urgent" data-fr="Se déconnecter" data-ar="تسجيل الخروج">Se déconnecter</button>
+        <button type="button" class="btn-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu de navigation">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav-drawer" id="mobile-nav" aria-label="Navigation mobile">
+        <button type="button" id="btnLogoutMobile" class="btn btn-amber" style="width: 100%; justify-content: center; margin-bottom: 0.5rem;" data-fr="Se déconnecter" data-ar="تسجيل الخروج">
+          Se déconnecter
+        </button>
+        <a href="index.html" class="mobile-link">Accueil <span aria-hidden="true">&rarr;</span></a>
+        <a href="/espace-citoyen" class="mobile-link">Tableau de bord <span aria-hidden="true">&rarr;</span></a>
+        <a href="/espace-citoyen/requetes" class="mobile-link">Mes requêtes <span aria-hidden="true">&rarr;</span></a>
+        <a href="/espace-citoyen/profil" class="mobile-link">Mon profil <span aria-hidden="true">&rarr;</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-wrapper">
+      <div class="hero-banner" style="padding: 2.5rem 2rem 3rem;">
+        <div class="hero-content">
+          <span class="badge-validation" style="margin-bottom: 1rem;" data-fr="Bienvenue sur votre espace personnel" data-ar="مرحبا بكم في فضاءكم الشخصي">Bienvenue sur votre espace personnel</span>
+          <h1 class="hero-title" id="citoyenGreeting" style="font-size: 2rem;">Bonjour,</h1>
+          <p class="hero-subtitle" data-fr="Suivez l'avancement de vos demandes transmises à la commune et gérez vos informations." data-ar="تابعوا تقدم مطالبكم المودعة لدى البلدية وسيروا معطياتكم.">
+            Suivez l'avancement de vos demandes transmises à la commune et gérez vos informations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="dashboardContent" aria-live="polite">
+          <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 2rem;">
+            <div class="card">
+              <div class="card-body">
+                <h3 class="card-title" data-fr="Total des requêtes" data-ar="مجموع المطالب">Total des requêtes</h3>
+                <p class="stat-number" id="statTotal" style="font-size: 2.5rem; font-weight: 800; color: var(--color-primary); margin-block: 0.25rem;">--</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <h3 class="card-title" data-fr="En cours" data-ar="قيد المعالجة">En cours</h3>
+                <p class="stat-number" id="statEnCours" style="font-size: 2.5rem; font-weight: 800; color: var(--color-accent-amber); margin-block: 0.25rem;">--</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <h3 class="card-title" data-fr="Traitées" data-ar="معالجة">Traitées</h3>
+                <p class="stat-number" id="statTraitees" style="font-size: 2.5rem; font-weight: 800; color: var(--color-accent-green); margin-block: 0.25rem;">--</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <h3 class="card-title" data-fr="Classées / Rejetées" data-ar="مغلقة / مرفوضة">Classées / Rejetées</h3>
+                <p class="stat-number" id="statCloturees" style="font-size: 2.5rem; font-weight: 800; color: var(--color-text-muted); margin-block: 0.25rem;">--</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h2 data-fr="Requêtes récentes" data-ar="آخر المطالب">Requêtes récentes</h2>
+            </div>
+            <a href="/espace-citoyen/requetes" class="btn btn-outline btn-sm" data-fr="Toutes mes requêtes &rarr;" data-ar="كافة مطالبي &larr;">Toutes mes requêtes &rarr;</a>
+          </div>
+
+          <div id="recentList" class="card-grid" style="margin-top: 1.5rem;"></div>
+
+          <div style="margin-top: 2rem;">
+            <a href="/reclamations.html" class="btn btn-primary" data-fr="Nouvelle requête ou signalement" data-ar="طلب أو إشعار جديد">Nouvelle requête ou signalement</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-title">
+            <img src="/assets/images/logo_commune.png" alt="Sceau officiel" class="footer-logo">
+            <div class="footer-brand-name">Commune de Tataouine Sud</div>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.9rem;">Espace citoyen sécurisé du portail municipal.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Espace Citoyen</h3>
+          <ul class="footer-links">
+            <li><a href="/espace-citoyen/requetes" class="footer-link">Mes requêtes</a></li>
+            <li><a href="/espace-citoyen/profil" class="footer-link">Mon profil</a></li>
+            <li><a href="/reclamations.html" class="footer-link">Signaler un incident</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Transparence</h3>
+          <ul class="footer-links">
+            <li><a href="mentions-legales.html" class="footer-link">Protection des données privées</a></li>
+            <li><a href="commune.html" class="footer-link">Compétences du conseil</a></li>
+            <li><a href="contact.html" class="footer-link">Coordonnées de l'Hôtel de Ville</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Permanence</h3>
+          <div class="footer-hours-box">
+            <div>Protection Civile : <strong>198</strong></div>
+            <div>Police Municipale : <strong>197</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Commune de Tataouine Sud &mdash; Tous droits r&eacute;serv&eacute;s</div>
+    </div>
+  </footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/citoyen.js"></script>
+  <script src="/js/espace-citoyen.js"></script>
+</body>
+</html>

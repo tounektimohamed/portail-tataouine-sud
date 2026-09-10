@@ -28,6 +28,7 @@ const config = require('../server/config');
 const { getDatabase, closeDatabase } = require('../server/models/db');
 const SecurityMiddleware = require('../server/middleware/security');
 const AuthMiddleware = require('../server/middleware/auth');
+const CitizenAuth = require('../server/middleware/citizen.auth');
 const AdminModel = require('../server/models/admin.model');
 const { routeApi } = require('../server/routes/api');
 
@@ -41,6 +42,7 @@ const MIME_TYPES = {
 };
 
 const ADMIN_UI_DIR = path.join(__dirname, '..', 'server', 'admin_ui');
+const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
 // Initialisation de la base + schéma
 getDatabase();
@@ -139,6 +141,34 @@ function serveAdmin(res, req, pathname) {
   res.end('Ressource administrative introuvable.');
 }
 
+function serveCitizenPage(res, req, pathname) {
+  // Pages privées de l'espace citoyen : la session est vérifiée côté serveur.
+  // Aucune page privée n'est servie sans session valide (aucun masquage frontend).
+  const protectedPages = {
+    '/espace-citoyen': 'espace-citoyen.html',
+    '/espace-citoyen/': 'espace-citoyen.html',
+    '/espace-citoyen/requetes': 'espace-citoyen-requetes.html',
+    '/espace-citoyen/requetes/': 'espace-citoyen-requetes.html',
+    '/espace-citoyen/profil': 'espace-citoyen-profil.html',
+    '/espace-citoyen/profil/': 'espace-citoyen-profil.html'
+  };
+
+  // Détail d'une requête précise (/espace-citoyen/requetes/:reference)
+  const detailMatch = pathname.match(/^\/espace-citoyen\/requetes\/([A-Za-z0-9-]+)$/);
+
+  const pageFile = protectedPages[pathname] || (detailMatch ? 'espace-citoyen-detail.html' : null);
+  if (!pageFile) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Page introuvable.');
+    return;
+  }
+
+  CitizenAuth.requireAuth(req, res, { isPage: true }).then((citizen) => {
+    if (!citizen) return; // requireAuth a déjà redirigé vers /connexion
+    serveStaticFile(res, path.join(PUBLIC_DIR, pageFile), 'text/html; charset=utf-8');
+  });
+}
+
 /**
  * Entrée principale serverless (appelée par Vercel avec req/res Node)
  */
@@ -168,6 +198,27 @@ async function handler(req, res) {
   // Interface d'administration
   if (pathname.startsWith('/admin')) {
     serveAdmin(res, req, pathname);
+    return;
+  }
+
+  // Espace citoyen (pages privées protégées côté serveur)
+  if (pathname.startsWith('/espace-citoyen')) {
+    serveCitizenPage(res, req, pathname);
+    return;
+  }
+
+  // Fallback statique local (les fichiers de public/ sont servis par la CDN Vercel
+  // en production ; ce repli permet uniquement les tests en local)
+  const directPublicFile = pathname === '/' ? 'index.html' : pathname.replace(/^\//, '');
+  let publicFilePath = path.join(PUBLIC_DIR, directPublicFile);
+  if (!pathname.includes('..') && !fs.existsSync(publicFilePath) && !path.extname(directPublicFile)) {
+    const withHtml = path.join(PUBLIC_DIR, directPublicFile + '.html');
+    if (fs.existsSync(withHtml) && fs.statSync(withHtml).isFile()) publicFilePath = withHtml;
+  }
+  if (!pathname.includes('..') && fs.existsSync(publicFilePath) && fs.statSync(publicFilePath).isFile()) {
+    const ext = path.extname(publicFilePath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    serveStaticFile(res, publicFilePath, contentType);
     return;
   }
 
