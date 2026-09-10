@@ -16,7 +16,8 @@ const defaultConfig = {
   dbPath: process.env.TATAOUINE_DB_PATH || path.join(ROOT_DIR, 'database', 'tataouine_sud.db'),
   publicDir: path.join(ROOT_DIR, '09_code_source'),
   rateLimitWindowMs: process.env.RATE_LIMIT_WINDOW_MS ? parseInt(process.env.RATE_LIMIT_WINDOW_MS, 10) : 10 * 60 * 1000, // 10 minutes
-  rateLimitMaxRequests: process.env.RATE_LIMIT_MAX_REQUESTS ? parseInt(process.env.RATE_LIMIT_MAX_REQUESTS, 10) : 20, // 20 requêtes max par IP / fenêtre
+  rateLimitMaxRequests: process.env.RATE_LIMIT_MAX_REQUESTS ? parseInt(process.env.RATE_LIMIT_MAX_REQUESTS, 10) : 60, // 60 requêtes max / IP / fenêtre (visiteurs)
+  rateLimitMaxRequestsCitizen: process.env.RATE_LIMIT_MAX_CITIZEN ? parseInt(process.env.RATE_LIMIT_MAX_CITIZEN, 10) : 300, // 300 requêtes max / IP / fenêtre (citoyens connectés)
   maxBodySizeBytes: 100 * 1024,      // 100 Ko
   logFile: process.env.TATAOUINE_LOG_FILE || path.join(ROOT_DIR, 'logs', 'server.log')
 };

@@ -10,6 +10,13 @@ const config = require('../config');
 // Mémoire de suivi des requêtes pour le Rate Limiting par IP
 const rateLimitMap = new Map();
 
+function getCitizenSessionToken(req) {
+  const header = req.headers && req.headers.cookie;
+  if (!header) return null;
+  const match = header.split(';').map(c => c.trim()).find(c => c.startsWith('citizen_session='));
+  return match ? decodeURIComponent(match.slice('citizen_session='.length)) : null;
+}
+
 function cleanOldRateLimits() {
   const now = Date.now();
   const windowMs = config.rateLimitWindowMs || 600000;
@@ -39,21 +46,36 @@ const SecurityMiddleware = {
     );
   },
 
-  /**
-   * Vérifie et applique le Rate Limiting
-   * Retourne true si la requête est acceptée, false si limitée
-   */
+/**
+ * Vérifie et applique le Rate Limiting
+ * Retourne true si la requête est acceptée, false si limitée
+ */
   checkRateLimit(req, res) {
     const ip = req.socket.remoteAddress || '127.0.0.1';
     const now = Date.now();
     const windowMs = config.rateLimitWindowMs || 600000;
-    const maxRequests = config.rateLimitMaxRequests || 20;
+    let maxRequests = config.rateLimitMaxRequests || 60;
+
+    // Les citoyens connectés bénéficient d'une limite supérieure
+    // (le jeton de session est vérifié en base => pas de contournement par cookie seul)
+    const token = getCitizenSessionToken(req);
+    if (token) {
+      try {
+        const db = require('../models/db').getDatabase();
+        const row = db.prepare('SELECT expires_at FROM citizen_sessions WHERE session_token = ?').get(token);
+        if (row && new Date(row.expires_at) > now) {
+          maxRequests = config.rateLimitMaxRequestsCitizen || 300;
+        }
+      } catch (e) {
+        /* si la base n'est pas prête, on garde la limite par défaut */
+      }
+    }
 
     let timestamps = rateLimitMap.get(ip) || [];
     timestamps = timestamps.filter(t => now - t < windowMs);
 
     if (timestamps.length >= maxRequests) {
-      res.writeHead(429, { 
+      res.writeHead(429, {
         'Content-Type': 'application/json; charset=utf-8',
         'Retry-After': Math.ceil(windowMs / 1000)
       });
